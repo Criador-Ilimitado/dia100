@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dia 100 · Estúdio de roteiros</title>
+<style>
+:root{color-scheme:light;--ink:#1d2122;--muted:#626763;--line:#d7d9d4;--accent:#fbc441}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f6f5f0;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+header,.row,.seg,.model{display:flex;align-items:center;gap:12px}
+header{background:#1b2022;color:white;height:72px;padding:0 3vw}
+dialog{width:min(650px,92vw);border:none;border-radius:12px;padding:24px;color:var(--ink)}dialog::backdrop{background:#12161bc4}dialog textarea{height:50vh;font:13px/1.6 Consolas,monospace;background:#f6f5f0}dialog p{margin:12px 0}#inspect{margin-left:auto;color:white}#inspect:hover{background:#3d4245}header .primary{margin-left:0}header strong{font:900 italic 26px Arial;letter-spacing:-1.6px}
+header strong span{color:var(--accent)}
+header small{border-left:1px solid #596064;padding-left:18px;margin-left:6px;color:#e1e4e6}
+button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}
+button{border:0;background:transparent;font-weight:600;padding:9px 13px;border-radius:7px}
+button:hover{background:#e8e8e0}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #198081;outline-offset:2px}
+.primary{margin-left:auto;background:var(--accent);color:#191e20;display:flex;gap:8px;align-items:center;padding:11px 18px;font-size:14px}
+.primary:hover{background:#ffda78}h1,h2,h3,p{margin:0}h1{overflow-wrap:anywhere;font-size:clamp(25px,2.4vw,36px);line-height:1.13;letter-spacing:-1.25px}
+h2{font-size:19px;letter-spacing:-.4px}small,.muted,label{font-size:13px;color:var(--muted)}
+main{display:grid;grid-template-columns:clamp(234px,21vw,330px) minmax(0,1fr) clamp(315px,26vw,435px);max-width:1800px;margin:auto}
+aside,article,section.panel{padding:27px 22px;min-width:0;height:calc(100dvh - 72px);overflow:auto;scrollbar-width:thin}
+aside{border-right:1px solid var(--line);background:#fff}article{padding:30px clamp(20px,2.3vw,48px)}
+.panel{border-left:1px solid var(--line);background:#fff}
+.row{justify-content:space-between;flex-wrap:wrap}
+select{font-size:14px}input,textarea,select{padding:10px 12px;border:1px solid #c9cdc9;border-radius:7px;width:100%;background:#fff}
+input[type=search]{margin:17px 0 12px;background:#f6f7f5}
+.model{width:100%;padding:9px;text-align:left;line-height:1.25;margin-bottom:4px;font-size:14px}
+.model[aria-pressed=true]{background:#fff2ca;box-shadow:inset 3px 0 #e7a303}
+.model img{flex:none;width:34%;aspect-ratio:1.48;object-fit:cover;border-radius:5px}
+.model small{display:block;font-weight:400;margin-top:4px;font-size:12px}
+.eyebrow{font:700 11px/1.45 Consolas,monospace;text-transform:uppercase;letter-spacing:1.3px;color:#785610;margin-bottom:9px}
+#desc{margin:10px 0 20px;max-width:69ch;color:#535957;font-size:14px}
+.seg{gap:3px;background:#e4e5e0;border-radius:8px;padding:3px}.seg button{padding:6px 12px;font-size:13px}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #0002}
+.stage{display:grid;place-items:center;background:#202529;border-radius:10px;overflow:hidden;margin:12px 0 8px;aspect-ratio:16/9}
+.stage img{width:100%;height:100%;min-height:0;object-fit:contain}
+.stage.vertical{aspect-ratio:initial;height:clamp(330px,49vh,595px);grid-template-rows:100%}
+#styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:13px 10px;margin-top:13px}
+#styles button{font-size:12px;padding:0 0 3px;overflow:hidden;background:white;border-radius:6px;border:2px solid transparent}
+#styles img{width:100%;display:block;aspect-ratio:16/9;margin-bottom:4px}
+#styles button[aria-pressed=true]{border-color:#171e21;background:var(--accent)}
+#styles button:hover{border-color:#977113}
+.sub{margin-top:24px}.panel .seg button{flex:1}
+label{display:block;margin:16px 0 5px;font-weight:600}
+textarea{resize:vertical;min-height:72px;font-size:14px;display:block}
+#tips{margin-top:15px;padding:12px 0;border-top:1px solid var(--line);font-size:13px;color:#606662}
+#ideas p{font-size:14px;margin:6px 0}#ideas div{padding:15px 0;border-bottom:1px solid var(--line)}
+#ideas b{font-size:16px}#ideas em{display:block;color:#805600;margin:7px 0;font-size:14px}
+#status{font-size:13px;color:#fed67d}#save:disabled{opacity:.55;cursor:default}
+[hidden]{display:none!important}
+@media(max-width:1050px){main{grid-template-columns:minmax(0,1fr) 300px}aside{grid-column:1/-1;height:auto;padding:12px 20px;display:grid;grid-template-columns:164px minmax(0,1fr);align-items:center;gap:4px 20px}aside input[type=search]{margin:0;padding:6px 12px}#list{grid-column:1/-1;display:flex;overflow:auto;gap:7px}.model{min-width:190px;padding:6px;margin:0}article,section.panel{height:calc(100dvh - 218px);padding:18px}.panel{border-top:1px solid var(--line)}}
+@media(max-width:700px){header{height:60px;padding:0 14px}header strong{font-size:22px}header small{display:none}.primary{padding:9px 12px;font-size:13px}main{display:block}aside,article,section.panel{padding:17px}aside{display:block;border-bottom:1px solid var(--line)}article,section.panel{height:auto;overflow:visible}aside input[type=search]{margin:10px 0}#list{display:flex;overflow:auto;gap:7px}.model{min-width:180px;padding:6px;margin:0}#styles{display:flex;overflow:auto}#styles button{min-width:99px}#status{position:absolute;top:60px;right:4px;background:#1b2022;font-size:11px}#inspect{font-size:13px;padding:6px}input[type=search]{margin:9px 0}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header><strong><a aria-label="Voltar à vitrine" style="color:white;text-decoration:none" href="../#vitrine">DIA <span>100</span></a></strong><small>Demonstração · <a style="color:white" href="../#vitrine">Voltar à vitrine</a></small>
+<button id="inspect">Ver JSON</button><button class="primary" id="save"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Baixar JSON</button><span id="status" role="status"></span></header>
+<main>
+<aside><div class="row"><h2>Estruturas</h2><small id="count"></small></div>
+<input type="search" id="search" aria-label="Buscar modelo" placeholder="Buscar modelo">
+<div id="list"></div></aside>
+<article>
+<div class="eyebrow" id="meta"></div>
+<h1 id="title"></h1><p id="desc"></p>
+<div class="row"><h2>Prévia do modelo</h2><div class="seg" id="ratio"><button data-f="16x9" aria-pressed="true">16:9</button><button data-f="9x16" aria-pressed="false">9:16</button></div></div>
+<div class="stage" id="stage"><img id="frame" alt=""></div>
+<small>Quadro original do modelo. As falas editadas aparecem na renderização.</small>
+<div class="row sub"><h2>Estilo visual</h2><span id="chosen"></span></div>
+<div id="styles"></div>
+</article>
+<section class="panel">
+<div class="seg"><button id="edit" aria-pressed="true">Roteiro</button><button id="inspire" aria-pressed="false">Ideias</button></div>
+<div id="fields"></div>
+<div id="suggest" hidden><label for="query">Pesquisar nas três amostras</label><input id="query" type="search" placeholder="Tema, título ou gancho">
+<small id="matches"></small><div id="ideas"></div><button id="more">Mostrar mais</button></div>
+</section>
+</main>
+<dialog id="output" aria-labelledby="outtitle"><div class="row"><h2 id="outtitle">Roteiro em JSON</h2><button id="close">Fechar</button></div>
+<p>Guarde o arquivo em <code>historias</code>. Para criar o vídeo, execute na pasta do projeto</p>
+<code id="command"></code><label for="json">Conteúdo do arquivo</label><textarea id="json" readonly></textarea>
+<div class="row"><small id="feedback" role="status"></small><button class="primary" id="copy">Copiar JSON</button></div></dialog>
+<script>
+const {modelos,estilos,ideias,cenarios,vozes,trilhas}={"cenarios":{"bunker":"Bunker","casa":"Casa por dentro","caverna":"Interior de caverna","corredor":"Corredor","cafe":"Cafeteria","sala-de-aula":"Sala de aula","escritorio":"Escritório","praca":"Praça","cais":"Cais ao luar","ribalta":"Palco de veludo","sushi":"Bar de sushi","deserto":"Deserto","estrada":"Rodovia","estudio":"Fundo liso","fazenda":"Fazenda","floresta":"Floresta","pista-pop":"Pista de dança","terminal-bit":"Terminal de energia","andar-zero":"Saguão infinito","fundo-do-mar":"Fundo do mar","garagem":"Garagem / galpão","laboratorio":"Laboratório / sala de servidores","mar":"Mar aberto","marte":"Marte","mercado-interior":"Supermercado por dentro","metro":"Estação de metrô","montanha":"Trilha na montanha","neve":"Paisagem congelada","pantano":"Pântano","posto":"Posto de gasolina","praia":"Praia de ilha deserta","rua":"Rua com loja","ruinas":"Cidade em ruínas","telhado":"Terraço de prédio"},"vozes":{"narrador":"Narrador (grave, suspense)","narradora":"Narradora (firme)","documentario":"Documentário (calmo e profundo)","grave":"Grave (trailer)","jovem":"Jovem (leve)","suave":"Suave (contadora de histórias)","rouco":"Rouco (sobrevivente cansado)","rapido":"Rápido (shorts)","sussurro":"Baixinho (tensão)","crianca":"Criança","idoso":"Idoso","radio":"Rádio (transmissão)","megafone":"Megafone","robo":"Robô / IA","ia":"IA fria (feminina)","idosa":"Idosa","adolescente":"Adolescente","monstro":"Monstro"},"trilhas":{"suspense":"Suspense","tensao":"Tensão","perseguicao":"Perseguição","misterio":"Mistério","terror":"Terror","triste":"Triste","esperanca":"Esperança","epico":"Épico","calmo":"Calmo","acao":"Ação","tecnologico":"Tecnológico","comico":"Cômico","silencio":"Silêncio"},"estilos":{"cartum":"Cartum","recorte":"Recorte","noir":"Noir","neon":"Neon","palito":"Palito","giz":"Giz","rabisco":"Rabisco","mare":"Guache marinho","ribalta":"Teatro de madeira","bento":"Bento retrô","frutado":"Bala de goma","pixel":"Pixel art","fita":"Fita analógica","pop":"Pop art","manga":"Mangá","pastel":"Pastel","gravura":"Gravura","projeto":"Planta técnica","arcade":"Arcade","cinema-mudo":"Cinema mudo","adesivo":"Adesivo","duotone":"Duas tintas","pincel":"Pincel"},"modelos":{"sinal":{"nome":"Memória afetiva","descricao":"Revele o sentido de um sinal da infância quando ele reaparece na vida adulta.","modelo":"sinal","estilo":"mare","segundos":60,"source":{"titulo":"Três piscadas no mar","estilo":"mare","voz":"narradora","trilha":"misterio","hud":false,"descricao":"Lia volta ao cais para apagar o farol. Uma mensagem do passado ilumina o mar.","tags":["farol","familia","animacao"],"elenco":{"lia":{"tipo":"heroina","boneco":"alongado","pele":"#b76549","cabelo":"tranca","corCabelo":"#241b35","roupa":"casaco","cor":"#ffc032","calca":"#132346","extras":["cachecol"],"corExtra":"#e74942"},"menina":{"tipo":"crianca","cabelo":"tranca","corCabelo":"#241b35","pele":"#b76549","cor":"#ffc032"},"pai":{"tipo":"veterano","cor":"#33869a","chapeu":"gorro","extras":["barba"]}},"capa":{"ator":"lia","texto":"ERA MEU PAI?","pose":"ouvindo","emocao":"surpreso","item":"lanterna","zoomHorizontal":1.38},"cenas":[{"cenario":"cais","atores":[{"id":"lia","x":44,"olha":"direita","pose":"vigiando","emocao":"curioso"}],"opcoes":{"sinal":true},"transicao":"corte","momentos":[{"narra":"Meu pai desapareceu no mar. Ontem à noite, ele me deu boa noite.","camera":{"foco":"lia","zoom":1.25,"mov":"aproxima","corte":true},"acoes":[{"ator":"lia","pose":"ouvindo","emocao":"surpreso"},{"ator":"lia","pose":"vigiando","emocao":"triste","em":"55%"}],"som":[{"id":"sino","vol":0.45}],"pausa":0.66615}]},{"cenario":"cais","atores":[{"id":"menina","x":42,"olha":"direita","pose":"parado","emocao":"curioso"},{"id":"pai","x":58,"olha":"esquerda","pose":"parado","emocao":"curioso"}],"opcoes":{},"transicao":"corte","trilha":"calmo","momentos":[{"narra":"Quando eu era pequena, ele cuidava deste farol.","camera":{"foco":["menina","pai"],"zoom":1,"mov":"afasta","corte":false},"acoes":[{"ator":"pai","pose":"acenando","emocao":"feliz"},{"ator":"menina","pose":"comemorando","emocao":"animado"}],"som":[],"pausa":0.49029},{"narra":"Da janela do meu quarto, eu fazia três sinais com uma lanterna.","camera":{"foco":"menina","zoom":1.44,"mov":"parado","corte":true},"acoes":[{"ator":"menina","pose":"apontando","emocao":"feliz","item":"lanterna"},{"ator":"pai","pose":"ouvindo","emocao":"feliz"}],"som":[{"id":"estalo","vol":0.45}],"pausa":0.49029},{"narra":"Era o nosso jeito de dizer que estava tudo bem.","camera":{"foco":["menina","pai"],"zoom":1.15,"mov":"aproxima","corte":false},"acoes":[{"ator":"pai","pose":"ajoelhado","emocao":"feliz"},{"ator":"menina","pose":"acenando","emocao":"feliz","item":null}],"som":[],"pausa":0.49029},{"narra":"Ele respondia com duas piscadas curtas e uma bem longa.","camera":{"foco":"pai","zoom":1.37,"mov":"aproxima","corte":true},"acoes":[{"ator":"pai","pose":"apontando","emocao":"feliz","item":"lanterna"},{"ator":"menina","pose":"rindo","emocao":"feliz"}],"som":[{"id":"brilho","vol":0.45}],"pausa":0.49029}]},{"cenario":"cais","atores":[{"id":"lia","x":39,"olha":"direita","pose":"sentado-chao","emocao":"triste"}],"opcoes":{},"transicao":"corte","trilha":"triste","momentos":[{"narra":"Faz vinte anos que o barco dele não voltou.","camera":{"foco":"lia","zoom":1.31,"mov":"afasta","corte":false},"acoes":[{"ator":"lia","pose":"cobrindo-rosto","emocao":"triste"},{"ator":"lia","pose":"cansado","emocao":"triste","em":"64%"}],"som":[{"id":"vento-rajada","vol":0.45}],"pausa":0.49029},{"narra":"Ontem, subi aqui pra desligar o farol pela última vez.","camera":{"foco":"lia","zoom":1,"mov":"parado","corte":true},"acoes":[{"ator":"lia","pose":"parado","emocao":"determinado","anda":52,"dur":2.5},{"ator":"lia","pose":"pensando","emocao":"triste","em":"70%"}],"som":[],"pausa":0.49029},{"narra":"Antes de sair, peguei a lanterna e fiz os três sinais.","camera":{"foco":"lia","zoom":1.46,"mov":"aproxima","corte":false},"acoes":[{"ator":"lia","pose":"apontando","emocao":"esperancoso","item":"lanterna"}],"som":[{"id":"estalo","vol":0.45}],"pausa":0.49029}]},{"cenario":"cais","atores":[{"id":"lia","x":44,"olha":"direita","pose":"vigiando","emocao":"curioso"}],"opcoes":{"sinal":true},"transicao":"corte","trilha":"misterio","momentos":[{"narra":"Lá no mar, uma luz respondeu. Duas curtas. Uma longa.","camera":{"foco":"lia","zoom":1,"mov":"aproxima","corte":true},"acoes":[{"ator":"lia","pose":"choque","emocao":"surpreso"},{"ator":"lia","pose":"apontando","emocao":"surpreso","em":"48%"}],"som":[{"id":"bip","vol":0.45}],"pausa":1.01255},{"narra":"Corri pro rádio. Perguntei quem estava naquele barco.","camera":{"foco":"lia","zoom":1.38,"mov":"afasta","corte":false},"acoes":[{"ator":"lia","pose":"radio","emocao":"determinado","item":"radio","anda":50,"dur":0.83},{"ator":"lia","pose":"radio","emocao":"curioso","em":1}],"som":[{"id":"radio","vol":0.45}],"pausa":0.49029},{"narra":"Uma mulher respondeu que meu pai tinha salvado a vida dela.","camera":{"foco":"lia","zoom":1.53,"mov":"parado","corte":true},"acoes":[{"ator":"lia","pose":"ouvindo","emocao":"surpreso"},{"ator":"lia","pose":"ouvindo","emocao":"chorando","em":"65%"}],"som":[],"trilha":"esperanca","pausa":0.49029},{"narra":"E contou que, naquela noite, antes de voltar pra buscar os outros,","camera":{"foco":"lia","zoom":1.15,"mov":"aproxima","corte":false},"acoes":[{"ator":"lia","pose":"pensando","emocao":"triste","item":null},{"ator":"lia","pose":"vigiando","emocao":"triste","em":"65%"}],"som":[],"pausa":0.49029},{"narra":"ele ensinou a todos os barcos como dar boa noite pra filha.","camera":{"foco":"lia","zoom":1.4,"mov":"aproxima","corte":true},"acoes":[{"ator":"lia","pose":"chorando","emocao":"chorando"},{"ator":"lia","pose":"acenando","emocao":"esperancoso","em":"64%"}],"som":[],"pausa":0.49029}]},{"cenario":"cais","atores":[{"id":"lia","x":42,"olha":"direita","pose":"vigiando","emocao":"curioso"}],"opcoes":{"frota":true},"transicao":"corte","trilha":"esperanca","momentos":[{"narra":"Olhei de novo. O mar inteiro estava piscando.","camera":{"foco":"lia","zoom":0.92,"mov":"afasta","corte":false},"acoes":[{"ator":"lia","pose":"acenando","emocao":"feliz"},{"ator":"lia","pose":"apontando","emocao":"feliz","em":"56%","item":"lanterna"}],"som":[{"id":"brilho","vol":0.45}],"pausa":1.30566}]}]}},"ilusionismo":{"nome":"Truque visual","descricao":"Mostre uma pista desde o começo, repita o truque e revele quem manipulou o público.","modelo":"ilusionismo","estilo":"ribalta","segundos":60,"source":{"titulo":"O truque das duas mangas","estilo":"ribalta","voz":"jovem","trilha":"misterio","hud":false,"descricao":"Acompanhe as mangas da ilusionista. Quantas pessoas participam do truque?","tags":["magica","enigma","animacao"],"elenco":{"rubi":{"tipo":"heroina","boneco":"marionete","chapeu":"cartola","corChapeu":"#241635","cabelo":"chanel","corCabelo":"#2a1726","roupa":"jaqueta","cor2":"#ffdfa7","calca":"#271735","cor":"#ff2c34"},"anil":{"tipo":"heroina","boneco":"marionete","chapeu":"cartola","corChapeu":"#241635","cabelo":"chanel","corCabelo":"#2a1726","roupa":"jaqueta","cor2":"#ffdfa7","calca":"#271735","cor":"#1789ff"},"juiz":{"tipo":"heroina","boneco":"marionete","chapeu":null,"corChapeu":"#241635","cabelo":"chanel","corCabelo":"#2a1726","roupa":"terno","cor2":"#ffdfa7","calca":"#271735","cor":"#211f32","extras":["oculos","bigode"]},"irma":{"tipo":"heroina","boneco":"marionete","chapeu":null,"corChapeu":"#241635","cabelo":"chanel","corCabelo":"#2a1726","roupa":"terno","cor2":"#ffdfa7","calca":"#271735","cor":"#211f32","extras":[],"semExtras":true}},"capa":{"ator":"rubi","texto":"VIU A TROCA?","pose":"acenando","emocao":"ironico","zoomHorizontal":1.27},"cenas":[{"cenario":"ribalta","atores":[{"id":"rubi","x":39,"olha":"direita","pose":"acenando","emocao":"curioso"},{"id":"juiz","x":62,"olha":"esquerda","pose":"pensando","emocao":"curioso"}],"opcoes":{"cortina":"fecha"},"transicao":"corte","momentos":[{"narra":"Aposto que você descobre o segredo desta mágica antes do juiz.","camera":{"foco":["rubi","juiz"],"zoom":1,"mov":"aproxima","corte":true},"acoes":[{"ator":"rubi","pose":"oferecendo","emocao":"convencido"},{"ator":"juiz","pose":"pensando","emocao":"desconfiado"}],"som":[{"id":"riser","vol":0.45}],"pausa":0.76721},{"narra":"Olha bem pra moça de cartola. Guarda um detalhe da roupa dela.","camera":{"foco":"rubi","zoom":1.35,"mov":"afasta","corte":false},"acoes":[{"ator":"rubi","pose":"maos-na-cintura","emocao":"ironico"},{"ator":"rubi","pose":"acenando","emocao":"feliz","em":"50%"}],"som":[],"pausa":0.56467},{"narra":"Ela entra pela esquerda, acena e vai até o meio do palco.","camera":{"foco":"rubi","zoom":1.1,"mov":"parado","corte":true},"acoes":[{"ator":"rubi","pose":"acenando","emocao":"feliz"},{"ator":"rubi","pose":"parado","emocao":"feliz","em":1.1,"anda":50,"dur":1.84}],"som":[{"id":"swish","vol":0.45}],"pausa":0.56467},{"narra":"A cortina fecha por um segundo. Só um.","camera":{"foco":"rubi","zoom":1.2,"mov":"aproxima","corte":false},"acoes":[{"ator":"rubi","pose":"comemorando","emocao":"animado"}],"som":[{"id":"whoosh","vol":0.45}],"pausa":0.56467}]},{"cenario":"ribalta","atores":[{"id":"anil","x":61,"olha":"esquerda","pose":"acenando","emocao":"curioso"},{"id":"juiz","x":39,"olha":"direita","pose":"choque","emocao":"curioso"}],"opcoes":{"cortina":"abre"},"transicao":"corte","momentos":[{"narra":"Quando abre, a mágica já está do outro lado.","camera":{"foco":["juiz","anil"],"zoom":1,"mov":"aproxima","corte":true},"acoes":[{"ator":"anil","pose":"acenando","emocao":"feliz"},{"ator":"juiz","pose":"choque","emocao":"surpreso"}],"som":[{"id":"brilho","vol":0.45}],"pausa":0.56467},{"narra":"O juiz pede pra repetir o número sem a cortina.","camera":{"foco":"juiz","zoom":1.26,"mov":"afasta","corte":false},"acoes":[{"ator":"juiz","pose":"argumentando","emocao":"desconfiado"},{"ator":"anil","pose":"ouvindo","emocao":"ironico"}],"som":[],"pausa":0.56467},{"narra":"Ela sorri. Dessa vez, apagam as luzes.","camera":{"foco":"anil","zoom":1.29,"mov":"parado","corte":true},"acoes":[{"ator":"anil","pose":"rindo","emocao":"feliz"},{"ator":"anil","pose":"apontando-cima","emocao":"animado","em":"46%"}],"som":[{"id":"estalo","vol":0.45}],"efeito":{"tipo":"apagao","em":"70%"},"pausa":0.56467}]},{"cenario":"ribalta","atores":[{"id":"rubi","x":39,"olha":"direita","pose":"acenando","emocao":"curioso"},{"id":"juiz","x":61,"olha":"esquerda","pose":"choque","emocao":"curioso"}],"opcoes":{},"transicao":"corte","momentos":[{"narra":"Quando a luz volta, ela está de novo à esquerda.","camera":{"foco":["rubi","juiz"],"zoom":1,"mov":"aproxima","corte":false},"acoes":[{"ator":"rubi","pose":"acenando","emocao":"feliz"},{"ator":"juiz","pose":"mao-no-rosto","emocao":"surpreso"}],"som":[{"id":"pop","vol":0.45}],"pausa":0.56467},{"narra":"Já sabe como ela fez? Vou te dar uma pista.","camera":{"foco":"rubi","zoom":1.3,"mov":"aproxima","corte":true},"acoes":[{"ator":"rubi","pose":"pensando","emocao":"curioso","emote":"duvida"},{"ator":"rubi","pose":"apontando","emocao":"ironico","em":"61%"}],"som":[{"id":"relogio","vol":0.45}],"trilha":false,"pausa":1.16616},{"narra":"Esquece a cartola. Presta atenção na cor das mangas.","camera":{"foco":"rubi","zoom":1.47,"mov":"afasta","corte":false},"acoes":[{"ator":"rubi","pose":"maos-na-cintura","emocao":"feliz"},{"ator":"rubi","pose":"acenando","emocao":"feliz","em":"50%"}],"som":[{"id":"tique","vol":0.45}],"pausa":0.56467}]},{"cenario":"ribalta","atores":[{"id":"rubi","x":40,"olha":"direita","pose":"parado","emocao":"curioso"},{"id":"anil","x":60,"olha":"esquerda","pose":"parado","emocao":"curioso"}],"opcoes":{},"transicao":"corte","trilha":"acao","momentos":[{"narra":"Na esquerda, a jaqueta é vermelha. Na direita, é azul.","camera":{"foco":["rubi","anil"],"zoom":1.13,"mov":"parado","corte":true},"acoes":[{"ator":"rubi","pose":"acenando","emocao":"feliz"},{"ator":"anil","pose":"acenando","emocao":"feliz","em":"48%"}],"som":[{"id":"brilho","vol":0.45}],"pausa":0.56467}]},{"cenario":"ribalta","atores":[{"id":"juiz","x":50,"olha":"direita","pose":"pensando","emocao":"curioso"}],"opcoes":{},"transicao":"corte","momentos":[{"narra":"O juiz aponta pra cortina e exige que a irmã gêmea apareça.","camera":{"foco":"juiz","zoom":1.28,"mov":"aproxima","corte":false},"acoes":[{"ator":"juiz","pose":"apontando","emocao":"bravo"},{"ator":"juiz","pose":"argumentando","emocao":"bravo","em":"50%"}],"som":[],"pausa":0.56467}]},{"cenario":"ribalta","atores":[{"id":"rubi","x":35,"olha":"direita","pose":"parado","emocao":"curioso"},{"id":"juiz","x":50,"olha":"direita","pose":"parado","emocao":"curioso"},{"id":"anil","x":65,"olha":"esquerda","pose":"parado","emocao":"curioso"},{"id":"irma","x":50,"olha":"direita","oculto":true}],"opcoes":{},"transicao":"corte","trilha":"comico","momentos":[{"narra":"As duas saem juntas. Mas quem recebe o troféu?","camera":{"foco":"juiz","zoom":0.92,"mov":"aproxima","corte":true},"acoes":[{"ator":"rubi","pose":"acenando","emocao":"animado"},{"ator":"anil","pose":"acenando","emocao":"animado"},{"ator":"juiz","pose":"pensando","emocao":"ironico"}],"som":[{"id":"riser","vol":0.45}],"pausa":0.56467},{"narra":"A terceira irmã. A que passou a noite inteira vestida de juiz.","camera":{"foco":"juiz","zoom":1.29,"mov":"afasta","corte":false},"acoes":[{"ator":"juiz","some":true,"em":"34%"},{"ator":"irma","aparece":true,"em":"34%","pose":"comemorando","emocao":"feliz"},{"ator":"anil","pose":"choque","emocao":"surpreso"},{"ator":"rubi","pose":"choque","emocao":"surpreso"}],"som":[{"id":"vitoria","vol":0.45}],"pausa":1.50374}]}]}},"rodizio":{"nome":"Dupla virada","descricao":"Resolva o mal-entendido e use o alívio para preparar a segunda surpresa.","modelo":"rodizio","estilo":"bento","segundos":60,"source":{"titulo":"O sushi de quatro mil reais","estilo":"bento","voz":"suave","trilha":"comico","hud":false,"descricao":"Um prato dourado, dois casais e uma aliança desaparecida.","tags":["sushi","comedia","animacao"],"elenco":{"ana":{"tipo":"heroina","boneco":"bolinho","cabelo":"coque","corCabelo":"#45223b","roupa":"vestido","cor":"#ee4165","extras":["bochecha"]},"caio":{"tipo":"barista","semExtras":true,"boneco":"bolinho","roupa":"camiseta","cor":"#2a9490"},"noivo":{"tipo":"reporter","boneco":"bolinho","roupa":"terno","cor":"#423d7d"},"noiva":{"tipo":"artista","boneco":"bolinho"}},"capa":{"ator":"ana","texto":"R$ 4 MIL?","pose":"oferecendo","item":"nigiri","emocao":"apavorado","zoomHorizontal":1.35},"cenas":[{"cenario":"sushi","atores":[{"id":"ana","x":42,"olha":"direita","pose":"parado","emocao":"curioso"},{"id":"caio","x":60,"olha":"esquerda","pose":"parado","emocao":"curioso"}],"opcoes":{},"transicao":"corte","momentos":[{"narra":"Eu comi um sushi de quatro mil reais. E ainda deixei gorjeta.","camera":{"foco":"ana","zoom":1.4,"mov":"aproxima","corte":true},"acoes":[{"ator":"ana","pose":"oferecendo","emocao":"surpreso","item":"nigiri"},{"ator":"ana","pose":"comendo","emocao":"feliz","em":"63%"}],"som":[{"id":"pop","vol":0.45}],"pausa":0.90648},{"narra":"Era nosso aniversário de namoro. Ele escolheu um restaurante com esteira.","camera":{"foco":["ana","caio"],"zoom":1,"mov":"afasta","corte":false},"acoes":[{"ator":"ana","pose":"acenando","emocao":"feliz","item":null},{"ator":"caio","pose":"acenando","emocao":"timido","emote":"coracao"}],"som":[],"pausa":0.66717},{"narra":"O prato verde custava cinco reais. O rosa, dez.","camera":{"foco":"ana","zoom":1.15,"mov":"parado","corte":true},"acoes":[{"ator":"ana","pose":"apontando","emocao":"curioso"},{"ator":"caio","pose":"pensando","emocao":"timido"}],"som":[{"id":"tique","vol":0.45}],"pausa":0.66717},{"narra":"Aí passou um dourado, com um único bolinho de arroz.","camera":{"foco":"ana","zoom":1.31,"mov":"aproxima","corte":false},"acoes":[{"ator":"ana","pose":"oferecendo","emocao":"animado","item":"nigiri"},{"ator":"caio","pose":"choque","emocao":"assustado"}],"som":[{"id":"brilho","vol":0.45}],"pausa":0.66717},{"narra":"O Caio gritou pra eu esperar. Eu já tinha engolido.","camera":{"foco":["ana","caio"],"zoom":1.08,"mov":"aproxima","corte":true},"acoes":[{"ator":"ana","pose":"comendo","emocao":"feliz"},{"ator":"ana","pose":"parado","emocao":"feliz","em":"62%","item":null},{"ator":"caio","pose":"recusando","emocao":"apavorado"}],"som":[{"id":"mordida","vol":0.45}],"pausa":0.66717},{"narra":"Ele ficou branco. Perguntou se eu tinha sentido alguma coisa dura.","camera":{"foco":"caio","zoom":1.38,"mov":"afasta","corte":false},"acoes":[{"ator":"caio","pose":"argumentando","emocao":"apavorado","emote":"gota"},{"ator":"ana","pose":"pensando","emocao":"curioso"}],"som":[{"id":"impacto","vol":0.45}],"trilha":"tensao","pausa":0.66717},{"narra":"Foi aí que eu vi o garçom chegando com um violino.","camera":{"foco":"ana","zoom":1.32,"mov":"parado","corte":true},"acoes":[{"ator":"ana","pose":"ouvindo","emocao":"surpreso","emote":"nota"},{"ator":"ana","pose":"choque","emocao":"apavorado","em":"64%"}],"som":[],"pausa":0.66717}]},{"cenario":"sushi","atores":[{"id":"noivo","x":41,"olha":"direita","pose":"parado","emocao":"curioso"},{"id":"noiva","x":60,"olha":"esquerda","pose":"parado","emocao":"curioso"}],"opcoes":{"vazio":true},"transicao":"corte","trilha":"calmo","momentos":[{"narra":"Na mesa ao lado, um rapaz estava ajoelhado.","camera":{"foco":["noivo","noiva"],"zoom":1.06,"mov":"aproxima","corte":false},"acoes":[{"ator":"noivo","pose":"ajoelhado","emocao":"feliz"},{"ator":"noiva","pose":"choque","emocao":"surpreso"}],"som":[{"id":"sino","vol":0.45}],"pausa":0.66717},{"narra":"E a namorada dele olhava pra um prato dourado. Vazio.","camera":{"foco":"noiva","zoom":1.28,"mov":"aproxima","corte":true},"acoes":[{"ator":"noiva","pose":"apontando","emocao":"curioso","emote":"duvida"}],"som":[],"pausa":1.37785}]},{"cenario":"sushi","atores":[{"id":"ana","x":41,"olha":"direita","pose":"parado","emocao":"curioso"},{"id":"noivo","x":60,"olha":"esquerda","pose":"parado","emocao":"curioso"}],"opcoes":{"vazio":true},"transicao":"corte","trilha":"comico","momentos":[{"narra":"Pedi desculpa. Disse que ia devolver o anel, de um jeito ou de outro.","camera":{"foco":"ana","zoom":1.22,"mov":"afasta","corte":false},"acoes":[{"ator":"ana","pose":"argumentando","emocao":"assustado"},{"ator":"ana","pose":"cobrindo-rosto","emocao":"triste","em":"67%"}],"som":[{"id":"gota","vol":0.45}],"pausa":0.66717},{"narra":"O rapaz começou a rir e tirou a aliança do bolso.","camera":{"foco":"noivo","zoom":1.38,"mov":"parado","corte":true},"acoes":[{"ator":"noivo","pose":"rindo","emocao":"gargalhando"},{"ator":"noivo","pose":"oferecendo","emocao":"feliz","item":"alianca","em":"45%"}],"som":[{"id":"brilho","vol":0.45}],"pausa":0.66717}]},{"cenario":"sushi","atores":[{"id":"ana","x":41,"olha":"direita","pose":"parado","emocao":"curioso"},{"id":"caio","x":60,"olha":"esquerda","pose":"parado","emocao":"curioso"}],"opcoes":{"vazio":true},"transicao":"corte","trilha":"misterio","momentos":[{"narra":"Respirei aliviada. Então por que o Caio estava quase chorando?","camera":{"foco":["ana","caio"],"zoom":1.02,"mov":"aproxima","corte":false},"acoes":[{"ator":"ana","pose":"dando-de-ombros","emocao":"aliviado"},{"ator":"ana","pose":"choque","emocao":"assustado","em":"55%"},{"ator":"caio","pose":"chorando","emocao":"chorando"}],"som":[],"pausa":0.66717},{"narra":"Ele abriu uma caixinha vazia. Aquele pedido era o nosso.","camera":{"foco":"caio","zoom":1.37,"mov":"aproxima","corte":true},"acoes":[{"ator":"caio","pose":"oferecendo","emocao":"triste","item":"estojo"},{"ator":"ana","pose":"cobrindo-rosto","emocao":"apavorado"}],"som":[{"id":"sino","vol":0.45}],"trilha":false,"pausa":1.77669}]}]}}},"ideias":[{"id":"modelo-sinal","tema":"drama","formato":"sinal","titulo":"Três piscadas no mar","gancho":"Meu pai desapareceu no mar. Ontem à noite, ele me deu boa noite.","premissa":"Lia volta ao cais para apagar o farol. Uma mensagem do passado ilumina o mar.","cenarios":["cais"],"estilo":"mare","duracao":"curto"},{"id":"modelo-ilusionismo","tema":"misterio","formato":"ilusionismo","titulo":"O truque das duas mangas","gancho":"Aposto que você descobre o segredo desta mágica antes do juiz.","premissa":"Acompanhe as mangas da ilusionista. Quantas pessoas participam do truque?","cenarios":["ribalta"],"estilo":"ribalta","duracao":"curto"},{"id":"modelo-rodizio","tema":"humor","formato":"rodizio","titulo":"O sushi de quatro mil reais","gancho":"Eu comi um sushi de quatro mil reais. E ainda deixei gorjeta.","premissa":"Um prato dourado, dois casais e uma aliança desaparecida.","cenarios":["sushi"],"estilo":"bento","duracao":"curto"}]};
+const $=id=>document.getElementById(id);
+const el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n};
+const drafts=new Map();
+let model=Object.keys(modelos)[0],ratio='16x9',story,limit=8;
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const pathFor=(m,s,r='16x9')=>'quadros/'+[m,s,r].join('_')+'.jpg';
+function list(){
+ const q=norm($('search').value);
+ const rows=Object.entries(modelos).filter(([id,m])=>norm([m.nome,m.source.titulo,...m.source.cenas.map(c=>c.cenario)].join(' ')).includes(q));
+ $('count').textContent=rows.length+' / '+Object.keys(modelos).length;
+ $('list').replaceChildren();
+ if(!rows.length)$('list').append(el('p','Nenhum modelo encontrado.'));
+ for(const [id,m] of rows){
+   const b=el('button'),img=el('img'),t=el('span',m.nome);
+   img.src=pathFor(id,m.source.estilo);img.alt='';
+   t.append(el('small',cenarios[m.source.cenas[0].cenario]||m.source.cenas[0].cenario));
+   b.className='model';b.dataset.model=id;b.append(img,t);b.onclick=()=>load(id);
+   b.setAttribute('aria-pressed',id===model);$('list').append(b);
+ }
+}
+function preview(){
+ $('frame').src=pathFor(model,story.estilo,ratio);
+ $('frame').alt=modelos[model].nome+' em '+estilos[story.estilo]+' '+ratio;
+ $('stage').classList.toggle('vertical',ratio==='9x16');
+ $('chosen').textContent=estilos[story.estilo];
+ for(const b of $('ratio').children)b.setAttribute('aria-pressed',b.dataset.f===ratio);
+ for(const b of $('styles').children)b.setAttribute('aria-pressed',b.dataset.style===story.estilo);
+}
+function check(){
+ $('title').textContent=story.titulo||'Sem título';
+ const invalid=Array.from($('fields').querySelectorAll('input,textarea')).some(n=>!n.value.trim());
+ $('inspect').disabled=$('save').disabled=invalid;
+ $('status').textContent=invalid?'Preencha os campos':'';
+}
+function field(name,obj,key,multi=false){
+ const n=el(multi?'textarea':'input'),label=el('label',name);
+ label.htmlFor=n.id='f'+$('fields').childElementCount;
+ n.value=obj[key];n.required=true;n.oninput=()=>{obj[key]=n.value;check()};
+ $('fields').append(label,n);
+}
+function choice(name,options,value,apply){
+ const select=el('select'),label=el('label',name);
+ label.htmlFor=select.id='f'+$('fields').childElementCount;
+ for(const [key,text] of Object.entries(options))select.add(new Option(text,key));
+ select.value=value;
+ select.onchange=()=>{apply(select.value);check()};
+ $('fields').append(label,select);
+}
+function load(id){
+ model=id;const m=modelos[id];
+ if(!drafts.has(id))drafts.set(id,structuredClone(m.source));
+ story=drafts.get(id);
+ $('desc').textContent=m.descricao;
+ $('meta').textContent=m.nome+'  /  '+story.cenas.length+(story.cenas.length===1?' cena':' cenas')+'  /  ~'+m.segundos+' s no modelo';
+ for(const b of $('list').children)if(b.dataset.model)b.setAttribute('aria-pressed',b.dataset.model===id);
+ $('styles').replaceChildren();
+ for(const [s,name] of Object.entries(estilos)){
+   const b=el('button'),img=el('img');img.src=pathFor(id,s);img.alt='';b.dataset.style=s;
+   b.append(img,name);b.onclick=()=>{story.estilo=s;preview();check()};$('styles').append(b);
+ }
+ $('fields').replaceChildren();
+ field('Título do vídeo',story,'titulo');
+ if(story.capa?.texto)field('Texto da capa',story.capa,'texto');
+ if(story.capa?.sub)field('Subtítulo da capa',story.capa,'sub');
+ choice('Exportar em',{'ambos':'Horizontal e vertical','16x9':'Somente horizontal','9x16':'Somente vertical'},
+   story.formatos?.length===1?story.formatos[0]:'ambos',v=>story.formatos=v==='ambos'?['16x9','9x16']:[v]);
+ choice('Trilha inicial',trilhas,story.trilha===false?'silencio':story.trilha||'suspense',v=>story.trilha=v);
+ const moments=story.cenas.flatMap(c=>c.momentos);
+ if(moments.some(m=>m.narra))choice('Voz da narração',vozes,story.voz||'narrador',v=>story.voz=v);
+ for(const actor of new Set(moments.filter(m=>m.fala).map(m=>m.fala.ator))){
+   const spec=story.elenco[actor];
+   choice('Voz de '+actor,vozes,spec.voz||story.vozFalas||story.voz||'narrador',v=>{
+     if(typeof spec==='string')story.elenco[actor]={tipo:spec,voz:v};
+     else spec.voz=v;
+   });
+ }
+ if(story.descricao)field('Descrição',story,'descricao',true);
+ let ix=0;
+ for(const c of story.cenas)for(const m of c.momentos){
+   const prefix=String(++ix).padStart(2,'0')+'  ·  ';
+   if(m.fala)field(prefix+m.fala.ator,m.fala,'texto',true);
+   if(m.narra)field(prefix+'Narração',m,'narra',true);
+   if(typeof m.letreiro==='string')field(prefix+'Letreiro',m,'letreiro');
+ }
+ const tip=el('p','Use *asteriscos* para destacar palavras. Os rascunhos só ficam nesta aba até você recarregar ou fechar. Baixe o JSON para guardar.');tip.id='tips';$('fields').append(tip);
+ $('query').value='';limit=8;showIdeas();preview();check();
+ $('fields').parentElement.scrollTop=0;
+}
+function showIdeas(){
+ const q=norm($('query').value.trim());
+ const items=ideias.filter(i=>{
+   if(!q)return i.formato===model;
+   const source=i.id==='modelo-'+i.formato?modelos[i.formato]?.source:null;
+   const script=source?.cenas.flatMap(c=>c.momentos.map(m=>m.narra||m.fala?.texto)).join(' ');
+   return norm([i.titulo,i.tema,i.gancho,i.premissa,i.formato,i.estilo,...i.cenarios,script].join(' ')).includes(q);
+ });
+ $('ideas').replaceChildren();
+ $('matches').textContent=items.length+(items.length===1?' ideia ':' ideias ')+(q?'no banco':'para este modelo');
+ for(const i of items.slice(0,limit)){
+   const d=el('div');d.append(el('b',i.titulo),el('em',i.gancho),el('p',i.premissa));
+   if(i.formato!==model&&modelos[i.formato]){
+     const b=el('button','Ver modelo · '+modelos[i.formato].nome);
+     b.onclick=()=>{$('search').value='';list();load(i.formato);$('edit').click()};
+     d.append(b);
+   }
+   $('ideas').append(d);
+ }
+ $('more').hidden=items.length<=limit;
+}
+$('more').onclick=()=>{limit+=8;showIdeas()};
+$('query').oninput=()=>{limit=8;showIdeas()};
+$('search').oninput=list;
+for(const b of $('ratio').children)b.onclick=()=>{ratio=b.dataset.f;preview()};
+for(const b of [$('edit'),$('inspire')])b.onclick=()=>{
+ const edit=b===$('edit');$('edit').setAttribute('aria-pressed',edit);$('inspire').setAttribute('aria-pressed',!edit);
+ $('fields').hidden=!edit;$('suggest').hidden=edit;
+};
+const filename=()=>'roteiro-'+model+'.json';
+const renderJSON=()=>JSON.stringify(story,null,2);
+$('inspect').onclick=()=>{
+ $('feedback').textContent='';
+ $('json').value=renderJSON();
+ $('command').textContent='node bin/dia100.mjs criar historias/'+filename();
+ $('output').showModal();
+};
+$('close').onclick=()=>$('output').close();
+$('copy').onclick=async()=>{
+ $('json').select();
+ try{await navigator.clipboard.writeText($('json').value);$('feedback').textContent='Copiado';}
+ catch{$('feedback').textContent='Use Ctrl+C para copiar a seleção.';}
+};
+$('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([renderJSON()],{type:'application/json'}));
+ const a=el('a');a.download=filename();a.href=url;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+ $('status').textContent='JSON gerado';
+};
+const query = new URLSearchParams(location.search);
+if(Object.hasOwn(modelos,query.get('modelo')))model=query.get('modelo');
+if(query.get('formato')==='9x16')ratio='9x16';
+list();load(model);
+if(Object.hasOwn(estilos,query.get('estilo'))){story.estilo=query.get('estilo');preview()}
+</script>
+</body></html>

@@ -4,6 +4,10 @@ Página estática que vende o kit Dia 100. No ar em https://criador-ilimitado.gi
 
 Este repositório tem só a página. O kit não está aqui.
 
+## Vitrine pública
+
+Na raiz do kit, execute `node tools/lp-vitrine.mjs`. O comando atualiza a vitrine local completa e copia para a página os quadros de todos os modelos, os nomes dos estilos e três exemplos editáveis. Confira em `#vitrine` os dois enquadramentos e o link de edição. Mantenha os arquivos do produto e a pasta de saída fora do repositório público.
+
 ## Ver no navegador
 
 ```

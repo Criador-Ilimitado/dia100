@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dia 100 · Seu agente de IA vira um estúdio de animações de sobrevivência</title>
-<meta name="description" content="Kit para o seu agente de IA criar animações de sobrevivência com narração neural, legendas palavra a palavra, contador de dias, trilha e capas. Um pedido, um comando, o filme em 9:16 e 16:9. Roda no seu computador, sem custo por vídeo.">
+<title>Dia 100 · Seu agente de IA vira um estúdio de animações</title>
+<meta name="description" content="Kit para o seu agente de IA criar animações com narração neural, legendas palavra a palavra, contador de dias, trilha e capas. Um pedido, um comando, o filme em 9:16 e 16:9. Roda no seu computador, sem custo por vídeo.">
 <meta name="theme-color" content="#0f0d0b">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Dia 100 · Seu agente de IA vira um estúdio de animações de sobrevivência">
+<meta property="og:title" content="Dia 100 · Seu agente de IA vira um estúdio de animações">
 <meta property="og:description" content="Um pedido em uma frase. Um comando. O filme sai em 9:16 e 16:9, com voz, legendas, contador de dias, trilha e capas.">
 <!-- Endereços completos: redes sociais não leem caminho relativo. Se a página mudar de endereço, troque aqui e no canonical. -->
 <meta property="og:url" content="https://criador-ilimitado.github.io/dia100/">
@@ -21,6 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f0d0b'/%3E%3Cg stroke='%23ffd60a' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M14 14v36M24 14v36M34 14v36M44 14v36M8 42 52 20'/%3E%3C/g%3E%3Ccircle cx='54' cy='12' r='5' fill='%23ff3b30'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Anton_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/vitrine.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -44,7 +45,7 @@
       <span class="marca__nome">DIA<b>100</b></span>
     </a>
     <nav class="topo__nav" aria-label="Seções">
-      <a href="#estilos">Estilos</a>
+      <a href="#vitrine">Vitrine</a>
       <a href="#exemplos">Exemplos</a>
       <a href="#comando">Como funciona</a>
       <a href="#kit">O kit</a>
@@ -67,12 +68,12 @@
         </span>
       </div>
 
-      <h1 id="hero-titulo" class="hero__titulo">Seu agente de IA vira um <em>estúdio de animações</em> de sobrevivência</h1>
-      <p class="hero__sub">Você pede em uma frase. O agente escreve o roteiro, roda <strong>um comando</strong> e entrega o filme narrado em <strong>9:16 e 16:9</strong>.</p>
+      <h1 id="hero-titulo" class="hero__titulo">Seu agente de IA vira um <em>estúdio de animações</em></h1>
+      <p class="hero__sub">Da comédia ao suspense, você escolhe a história e o traço. O agente escreve o roteiro, roda <strong>um comando</strong> e entrega o filme narrado em <strong>9:16 e 16:9</strong>.</p>
 
       <div class="hero__ctas">
         <a class="btn btn--pq btn--grande" href="#comprar" data-checkout>Quero o Dia 100 <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-        <a class="btn btn--contorno btn--grande" href="#exemplos">Veja os exemplos</a>
+        <a class="btn btn--contorno btn--grande" href="#vitrine">Testar a vitrine</a>
       </div>
     </div>
 
@@ -104,11 +105,43 @@
   </div>
 </section>
 
+<section class="secao claro" id="vitrine" aria-labelledby="vt-heading">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2 class="titulo" id="vt-heading">Uma história, <em>23 estilos</em></h2>
+      <p class="lead">Escolha uma das 25 estruturas e compare o mesmo quadro nos dois formatos.</p>
+    </div>
+    <div class="vt-work">
+      <div>
+        <div class="vt-controls">
+          <select aria-label="História e estrutura" id="vt-model"></select>
+          <div role="group" aria-label="Formato" id="vt-size">
+            <button type="button" aria-pressed="true" value="16x9">16:9</button>
+            <button type="button" aria-pressed="false" value="9x16">9:16</button>
+          </div>
+        </div>
+        <figure class="vt-screen">
+          <img id="vt-frame" loading="lazy" src="vitrine/quadros/sinal_mare_16x9.jpg" alt="Três piscadas no mar">
+        </figure>
+        <div class="vt-info" aria-live="polite">
+          <h3 id="vt-title">Três piscadas no mar</h3>
+          <p id="vt-detail"></p>
+        </div>
+        <a id="vt-edit" class="btn btn--pq" href="vitrine/index.html">Editar roteiro</a>
+        <p class="vt-note">A demonstração inclui três roteiros editáveis. Para renderizar o vídeo, use o kit no computador.</p>
+      </div>
+      <div class="vt-picker">
+        <h3>Estilo visual</h3>
+        <div id="vt-styles" role="group" aria-label="Escolha o estilo"></div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- 2. ESTILOS -->
 <section class="secao escuro grao" id="estilos" aria-labelledby="estilos-titulo">
   <div class="wrap">
     <div class="cabeca rv">
-      <h2 id="estilos-titulo" class="titulo">A mesma cena, <em><span data-n="estilos">7</span> jeitos</em> de contar</h2>
+      <h2 id="estilos-titulo" class="titulo">A mesma cena, <em>7 jeitos</em> de contar</h2>
       <p class="lead">Troque uma palavra no roteiro e o filme inteiro muda de traço. Escolha um estilo: o vídeo continua do mesmo ponto.</p>
     </div>
 
@@ -146,7 +179,7 @@
   <div class="wrap">
     <div class="cabeca rv">
       <h2 id="exemplos-titulo" class="titulo">Saídos do motor, <em>sem retoque</em></h2>
-      <p class="lead">Todos os filmes abaixo vêm prontos no kit, com o roteiro que os gerou. Passe o mouse ou toque para assistir.</p>
+      <p class="lead">Cada filme foi criado com um roteiro do kit. Selecione uma capa para assistir.</p>
     </div>
 
     <div class="filmes rv" data-filmes>
@@ -248,20 +281,20 @@ Pronto em 72.3 s · "Dia 1: acordei numa ilha deserta" · 00:43.67
 
       <!-- Sem JavaScript, fica a lista de números do catálogo -->
       <ul class="inventario" data-numeros>
-        <li><b>7</b><span>estilos visuais</span></li>
+        <li><b>23</b><span>estilos visuais</span></li>
         <li><b>2</b><span>formatos nativos</span><small>9:16 e 16:9</small></li>
-        <li><b>24</b><span>cenários</span><small>com opções</small></li>
+        <li><b>34</b><span>cenários</span><small>com opções</small></li>
         <li><b>12</b><span>horários do dia</span></li>
         <li><b>11</b><span>climas</span></li>
-        <li><b>17</b><span>personagens prontos</span><small>+ figurantes gerados</small></li>
-        <li><b>52</b><span>poses</span></li>
-        <li><b>24</b><span>expressões</span></li>
-        <li><b>38</b><span>criaturas animadas</span></li>
+        <li><b>23</b><span>personagens prontos</span><small>+ figurantes gerados</small></li>
+        <li><b>58</b><span>poses</span></li>
+        <li><b>29</b><span>expressões</span></li>
+        <li><b>41</b><span>criaturas animadas</span></li>
         <li><b>81</b><span>objetos de cena</span></li>
-        <li><b>32</b><span>itens de mão</span></li>
+        <li><b>39</b><span>itens de mão</span></li>
         <li><b>12</b><span>climas de trilha</span></li>
         <li><b>59</b><span>efeitos sonoros</span></li>
-        <li><b>10</b><span>histórias prontas</span><small>+ modelos</small></li>
+        <li><b>13</b><span>histórias prontas</span><small>+ modelos</small></li>
         <li><b>3</b><span>idiomas com predefinições</span><small>PT · EN · ES</small></li>
       </ul>
     </div>
@@ -286,7 +319,7 @@ Pronto em 72.3 s · "Dia 1: acordei numa ilha deserta" · 00:43.67
       <div><dt>Trilha e efeitos gerados por código</dt><dd>Música e sons nascem no próprio motor. Nada de biblioteca de terceiros nem direitos de música para resolver.</dd></div>
       <div><dt>Dois formatos nativos</dt><dd>9:16 para <span data-plataformas-v>Shorts, TikTok, Reels e Kwai</span> e 16:9 para YouTube, em 1080p. No vertical, a câmera segue quem age.</dd></div>
       <div><dt>Cortes verticais automáticos</dt><dd>Fez um filme longo? Um comando transforma cada capítulo num vídeo vertical separado.</dd></div>
-      <div><dt><span data-n="ideias">150</span> ideias de história</dt><dd>O comando <code>ideias</code> sorteia temas por nicho e formato. Escolha uma e peça o filme.</dd></div>
+      <div><dt><span data-n="ideias">216</span> ideias de história</dt><dd>O comando <code>ideias</code> sorteia temas por nicho e formato. Escolha uma e peça o filme.</dd></div>
       <div><dt>Sem custo por vídeo</dt><dd>Imagem, voz local, trilha e efeitos rodam no seu computador. Nenhum crédito de geração de imagem.</dd></div>
     </dl>
   </div>
@@ -332,11 +365,11 @@ Pronto em 72.3 s · "Dia 1: acordei numa ilha deserta" · 00:43.67
           <h2 id="oferta-titulo" class="titulo">Leve o estúdio inteiro</h2>
           <ul class="lista-ic oferta__lista">
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Motor Dia 100 completo, rodando no seu computador</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><span data-n="estilos">7</span> estilos, 2 formatos nativos e toda a biblioteca de cenários, personagens e criaturas</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><span data-n="estilos">23</span> estilos, 2 formatos nativos e toda a biblioteca de cenários, personagens e criaturas</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Narração com OmniVoice local, clonagem da sua voz e voz online de reserva</li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Trilhas e efeitos sonoros gerados por código</li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Instruções para agentes (<code>AGENTS.md</code>) e guia de roteiro</span></li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><span data-n="historias">10</span> histórias prontas para renderizar e modelos para começar</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><span data-n="historias">13</span> histórias prontas para renderizar e modelos para começar</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Predefinições em português, inglês e espanhol</li>
           </ul>
         </div>
@@ -399,5 +432,7 @@ Pronto em 72.3 s · "Dia 1: acordei numa ilha deserta" · 00:43.67
 <script src="js/config.js"></script>
 <script src="js/kit.js"></script>
 <script src="js/app.js"></script>
+<script src="vitrine/catalogo.js"></script>
+<script src="js/vitrine.js"></script>
 </body>
 </html>

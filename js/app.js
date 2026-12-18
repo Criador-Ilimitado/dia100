@@ -78,7 +78,8 @@
       }).join("");
     }
     function achar(re) { return (nums || []).filter(function (n) { return re.test(n.rotulo); })[0]; }
-    if (cfg.estilos) $$('[data-n="estilos"]').forEach(function (el) { el.textContent = cfg.estilos.length; });
+    var total = achar(/estilos visuais/i);
+    if (total) $$('[data-n="estilos"]').forEach(function (el) { el.textContent = total.valor; });
     var hist = achar(/hist[óo]rias prontas/i);
     if (hist) $$('[data-n="historias"]').forEach(function (el) { el.textContent = hist.valor; });
     var ideias = achar(/ideias/i);

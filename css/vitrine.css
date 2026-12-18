@@ -1,0 +1,34 @@
+.vt-work{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);gap:clamp(20px,3vw,42px)}
+.vt-work>*{min-width:0}
+.vt-work h3{font-size:var(--t1);font-weight:600;line-height:1.25}
+.vt-controls,#vt-size{display:flex;align-items:center;gap:8px}
+.vt-controls{justify-content:space-between;margin-bottom:16px}
+#vt-model,#vt-size button{border:1px solid var(--controle-papel,#8f866f);color:var(--tinta);font:500 1rem var(--f-corpo);border-radius:8px;background:var(--papel-2);min-height:44px;padding:8px 12px;cursor:pointer}
+#vt-model{min-width:0;flex:1;text-overflow:ellipsis}
+#vt-size button[aria-pressed=true]{background:var(--tinta);color:var(--pq);border-color:var(--tinta)}
+.vt-screen{background:var(--tinta);aspect-ratio:16/9;margin:0;overflow:hidden;border-radius:10px}
+#vt-frame{width:100%;height:100%;object-fit:contain;display:block}
+.vt-info{margin:18px 0}
+.vt-info p,.vt-note{color:var(--suave-claro);margin-top:8px;line-height:1.42}
+.vt-note{font-size:.92rem;max-width:60ch}
+.vt-picker h3{line-height:44px;margin-bottom:16px}
+#vt-styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px;overflow:auto;max-height:565px;padding:3px 8px 5px 3px;scrollbar-color:#887965 transparent}
+#vt-styles button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;background:#fffcf6;color:var(--tinta);font:500 .92rem/1.2 var(--f-corpo);padding:0 0 7px;border-radius:8px;border:2px solid transparent;cursor:pointer;overflow:hidden}
+#vt-styles button:hover{border-color:var(--khaki-escuro)}
+#vt-styles img{width:100%;aspect-ratio:16/9}
+#vt-styles button[aria-pressed=true]{border-color:var(--tinta);background:var(--pq)}
+#vitrine :focus-visible{outline:3px solid #925711;outline-offset:1px}
+@media(max-width:850px){
+.vt-work{display:flex;flex-direction:column;gap:0}
+.vt-work>div:first-child{display:contents}
+.vt-screen{aspect-ratio:4/3}
+.vt-picker{order:1}
+.vt-info{order:2}
+#vt-edit{order:3;align-self:start}
+.vt-note{order:4}
+.vt-picker h3{margin:10px 0 0;line-height:36px;font-size:1rem}
+#vt-styles{display:flex;scroll-snap-type:x proximity;padding:5px 3px 10px}
+#vt-styles button{flex:0 0 115px;scroll-snap-align:start}
+#vt-size{gap:4px}
+#vt-size button{padding:5px 8px}
+}

@@ -6,7 +6,7 @@
 window.DIA100 = {
   marca: {
     nome: "Dia 100",
-    slogan: "Seu agente de IA vira um estúdio de animações de sobrevivência",
+    slogan: "Seu agente de IA vira um estúdio de animações",
     ano: 2026
   },
 
@@ -22,23 +22,23 @@ window.DIA100 = {
 
   // Números da biblioteca (bloco "o que vem na mochila"). Reescritos por tools/lp-midia.mjs a partir do catálogo.
   numeros: [
-    {valor: 7, rotulo: "estilos visuais"},
+    {valor: 23, rotulo: "estilos visuais"},
     {valor: 2, rotulo: "formatos nativos", detalhe: "9:16 e 16:9"},
-    {valor: 24, rotulo: "cenários", detalhe: "com opções"},
+    {valor: 34, rotulo: "cenários", detalhe: "com opções"},
     {valor: 12, rotulo: "horários do dia"},
     {valor: 11, rotulo: "climas"},
-    {valor: 17, rotulo: "personagens prontos", detalhe: "+ figurantes gerados"},
-    {valor: 52, rotulo: "poses"},
-    {valor: 24, rotulo: "expressões"},
-    {valor: 38, rotulo: "criaturas animadas"},
+    {valor: 23, rotulo: "personagens prontos", detalhe: "+ figurantes gerados"},
+    {valor: 58, rotulo: "poses"},
+    {valor: 29, rotulo: "expressões"},
+    {valor: 41, rotulo: "criaturas animadas"},
     {valor: 81, rotulo: "objetos de cena"},
-    {valor: 32, rotulo: "itens de mão"},
+    {valor: 39, rotulo: "itens de mão"},
     {valor: 12, rotulo: "climas de trilha"},
     {valor: 59, rotulo: "efeitos sonoros"},
     {valor: 17, rotulo: "sons de ambiente"},
     {valor: 16, rotulo: "vozes locais", detalhe: "+ a sua, clonada"},
-    {valor: 10, rotulo: "histórias prontas", detalhe: "+ modelos"},
-    {valor: 150, rotulo: "ideias de história"},
+    {valor: 13, rotulo: "histórias prontas", detalhe: "+ modelos"},
+    {valor: 216, rotulo: "ideias de história"},
     {valor: 3, rotulo: "idiomas com predefinições", detalhe: "PT · EN · ES"}
   ],
 
@@ -57,6 +57,9 @@ window.DIA100 = {
   // filme-<slug>-9x16.mp4, filme-<slug>-16x9.mp4, filme-<slug>.jpg (pôster), capa-<slug>-16x9.jpg
   // Campos opcionais (video9x16, video16x9, poster, capa) substituem os nomes padrão.
   filmes: [
+    {"slug":"sinal","titulo":"Três piscadas no mar","estilo":"Guache marinho","duracao":60,"formatos":["9x16"]},
+    {"slug":"ilusionismo","titulo":"O truque das duas mangas","estilo":"Teatro de madeira","duracao":60,"formatos":["9x16"]},
+    {"slug":"rodizio","titulo":"O sushi de quatro mil reais","estilo":"Bento retrô","duracao":60,"formatos":["9x16"]},
     {slug: "100-dias-zumbi", titulo: "Sobrevivi 100 dias no apocalipse zumbi", estilo: "cartum", duracao: 79, formatos: ["9x16","16x9"]},
     {slug: "9-minutos-bunker", titulo: "Você tem 9 minutos para chegar ao bunker", estilo: "palito", duracao: 41, formatos: ["9x16","16x9"]},
     {slug: "diario-da-selva", titulo: "Dia 30: perdido na selva", estilo: "rabisco", duracao: 42, formatos: ["9x16","16x9"]},
