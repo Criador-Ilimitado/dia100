@@ -1,0 +1,8 @@
+Fontes desta pasta e seus avisos de direitos, como constam nos próprios arquivos:
+
+Anton           Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+Fredoka         Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
+JetBrains Mono  Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+Todas estão licenciadas sob a SIL Open Font License, Version 1.1.
+O texto completo da licença está em https://openfontlicense.org

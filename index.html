@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dia 100 · Seu agente de IA vira um estúdio de animações de sobrevivência</title>
+<meta name="description" content="Kit para o seu agente de IA criar animações de sobrevivência com narração neural, legendas palavra a palavra, contador de dias, trilha e capas. Um pedido, um comando, o filme em 9:16 e 16:9. Roda no seu computador, sem custo por vídeo.">
+<meta name="theme-color" content="#0f0d0b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dia 100 · Seu agente de IA vira um estúdio de animações de sobrevivência">
+<meta property="og:description" content="Um pedido em uma frase. Um comando. O filme sai em 9:16 e 16:9, com voz, legendas, contador de dias, trilha e capas.">
+<!-- Endereços completos: redes sociais não leem caminho relativo. Se a página mudar de endereço, troque aqui e no canonical. -->
+<meta property="og:url" content="https://criador-ilimitado.github.io/dia100/">
+<meta property="og:image" content="https://criador-ilimitado.github.io/dia100/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://criador-ilimitado.github.io/dia100/media/og.jpg">
+<link rel="canonical" href="https://criador-ilimitado.github.io/dia100/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f0d0b'/%3E%3Cg stroke='%23ffd60a' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M14 14v36M24 14v36M34 14v36M44 14v36M8 42 52 20'/%3E%3C/g%3E%3Ccircle cx='54' cy='12' r='5' fill='%23ff3b30'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Anton_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Ícones: uma família só, traço de 2 px -->
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-som" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-para" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 4.5 4.5L19.5 6.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="topo" id="topo">
+  <div class="topo__in wrap">
+    <a class="marca" href="#conteudo" aria-label="Dia 100, início">
+      <svg class="marca__simbolo" viewBox="0 0 44 32" aria-hidden="true"><g stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 5v22M13 5v22M20 5v22M27 5v22M2 22 31 9"/></g><circle cx="38.5" cy="7" r="3.5" class="marca__rec"/></svg>
+      <span class="marca__nome">DIA<b>100</b></span>
+    </a>
+    <nav class="topo__nav" aria-label="Seções">
+      <a href="#estilos">Estilos</a>
+      <a href="#exemplos">Exemplos</a>
+      <a href="#comando">Como funciona</a>
+      <a href="#kit">O kit</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="btn btn--pq btn--pequeno" href="#comprar" data-checkout>Quero o Dia 100</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- 1. HERO: a oferta em uma frase e o produto rodando -->
+<section class="hero escuro grao" id="hero" aria-labelledby="hero-titulo">
+  <div class="wrap hero__grid">
+    <div class="hero__texto">
+      <div class="odo" aria-label="Dia 100" role="img">
+        <span class="odo__rotulo">DIA</span>
+        <span class="odo__num" aria-hidden="true">
+          <span class="odo__col" style="--d:1"><span class="odo__fita"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo__col" style="--d:0"><span class="odo__fita"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="odo__col" style="--d:0"><span class="odo__fita"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span>
+        </span>
+      </div>
+
+      <h1 id="hero-titulo" class="hero__titulo">Seu agente de IA vira um <em>estúdio de animações</em> de sobrevivência</h1>
+      <p class="hero__sub">Você pede em uma frase. O agente escreve o roteiro, roda <strong>um comando</strong> e entrega o filme narrado em <strong>9:16 e 16:9</strong>.</p>
+
+      <div class="hero__ctas">
+        <a class="btn btn--pq btn--grande" href="#comprar" data-checkout>Quero o Dia 100 <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="btn btn--contorno btn--grande" href="#exemplos">Veja os exemplos</a>
+      </div>
+    </div>
+
+    <div class="hero__palco">
+      <figure class="monitor mira" data-monitor>
+        <div class="monitor__barra" aria-hidden="true"><span class="rec"></span>16:9 · 1080p <span class="monitor__tc" data-tc>00:00</span></div>
+        <div class="tela r16">
+          <div class="sem-sinal" aria-hidden="true"><span>SEM SINAL</span></div>
+          <video class="tela__v" id="video-hero" muted loop playsinline preload="none" poster="media/hero-16x9.jpg" data-src="media/hero-16x9.mp4" data-ambiente aria-label="Filme de exemplo em 16:9, gerado pelo Dia 100"></video>
+        </div>
+        <figcaption class="sr">Filme gerado pelo Dia 100 em 16:9.</figcaption>
+      </figure>
+
+      <figure class="celular">
+        <div class="tela r9">
+          <div class="sem-sinal" aria-hidden="true"><span>SEM SINAL</span></div>
+          <video class="tela__v" muted loop playsinline preload="none" poster="media/hero-9x16.jpg" data-src="media/hero-9x16.mp4" data-ambiente data-espelho aria-label="O mesmo filme em 9:16"></video>
+        </div>
+        <figcaption class="sr">O mesmo roteiro em 9:16.</figcaption>
+      </figure>
+
+      <div class="palco__pe">
+        <button class="btn btn--contorno btn--pequeno som" type="button" data-som="video-hero">
+          <svg class="ic" aria-hidden="true"><use href="#i-mudo"/></svg><span>Ouça com som</span>
+        </button>
+        <p class="palco__legenda"><b>Um roteiro, dois formatos.</b> Cada tela tem enquadramento próprio, sem corte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ESTILOS -->
+<section class="secao escuro grao" id="estilos" aria-labelledby="estilos-titulo">
+  <div class="wrap">
+    <div class="cabeca rv">
+      <h2 id="estilos-titulo" class="titulo">A mesma cena, <em><span data-n="estilos">7</span> jeitos</em> de contar</h2>
+      <p class="lead">Troque uma palavra no roteiro e o filme inteiro muda de traço. Escolha um estilo: o vídeo continua do mesmo ponto.</p>
+    </div>
+
+    <div class="estilos rv" data-estilos>
+      <div class="estilos__abas" role="tablist" aria-label="Estilos visuais">
+        <button type="button" role="tab" id="aba-cartum" aria-controls="estilo-painel" aria-selected="true" tabindex="0" data-estilo="cartum">Cartum</button>
+        <button type="button" role="tab" id="aba-recorte" aria-controls="estilo-painel" aria-selected="false" tabindex="-1" data-estilo="recorte">Recorte</button>
+        <button type="button" role="tab" id="aba-noir" aria-controls="estilo-painel" aria-selected="false" tabindex="-1" data-estilo="noir">Noir</button>
+        <button type="button" role="tab" id="aba-neon" aria-controls="estilo-painel" aria-selected="false" tabindex="-1" data-estilo="neon">Neon</button>
+        <button type="button" role="tab" id="aba-palito" aria-controls="estilo-painel" aria-selected="false" tabindex="-1" data-estilo="palito">Palito</button>
+        <button type="button" role="tab" id="aba-giz" aria-controls="estilo-painel" aria-selected="false" tabindex="-1" data-estilo="giz">Giz</button>
+        <button type="button" role="tab" id="aba-rabisco" aria-controls="estilo-painel" aria-selected="false" tabindex="-1" data-estilo="rabisco">Rabisco</button>
+      </div>
+
+      <div class="estilos__painel" id="estilo-painel" role="tabpanel" aria-labelledby="aba-cartum" tabindex="0">
+        <figure class="monitor mira" data-monitor>
+          <div class="monitor__barra" aria-hidden="true"><span class="rec"></span><span data-estilo-cod>CARTUM</span><span class="monitor__tc">16:9</span></div>
+          <div class="tela r16">
+            <div class="sem-sinal" aria-hidden="true"><span>SEM SINAL</span></div>
+            <video class="tela__v" muted loop playsinline preload="none" poster="media/estilo-cartum.jpg" data-src="media/estilo-cartum.mp4" data-ambiente data-estilo-video aria-label="Cena de exemplo no estilo selecionado"></video>
+          </div>
+        </figure>
+        <div class="estilos__info">
+          <p class="estilos__nome" data-estilo-nome>Cartum</p>
+          <p class="estilos__desc" data-estilo-desc>Traço grosso e cores fortes. O visual da tendência.</p>
+          <p class="estilos__dica">Troque com <kbd class="tecla"><svg class="ic ic--vira" role="img" aria-label="seta para a esquerda"><use href="#i-seta"/></svg></kbd> <kbd class="tecla"><svg class="ic" role="img" aria-label="seta para a direita"><use href="#i-seta"/></svg></kbd></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. EXEMPLOS -->
+<section class="secao secao--colada escuro grao" id="exemplos" aria-labelledby="exemplos-titulo">
+  <div class="wrap">
+    <div class="cabeca rv">
+      <h2 id="exemplos-titulo" class="titulo">Saídos do motor, <em>sem retoque</em></h2>
+      <p class="lead">Todos os filmes abaixo vêm prontos no kit, com o roteiro que os gerou. Passe o mouse ou toque para assistir.</p>
+    </div>
+
+    <div class="filmes rv" data-filmes>
+      <article class="filme">
+        <button type="button" class="filme__tela tela r9" aria-label="Assistir: Dia 39: o mercado não estava vazio">
+          <span class="sem-sinal" aria-hidden="true"><span>SEM SINAL</span></span>
+          <img class="tela__v" src="media/filme-mercado.jpg" alt="" loading="lazy" decoding="async" width="540" height="960">
+          <span class="filme__play" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span>
+        </button>
+        <div class="filme__info">
+          <h3>Dia 39: o mercado não estava vazio</h3>
+          <p class="filme__meta">cartum · 0:18</p>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- 4. COMO FUNCIONA -->
+<section class="secao claro" id="comando" aria-labelledby="comando-titulo">
+  <div class="wrap">
+    <div class="comando">
+      <div class="comando__texto rv">
+        <h2 id="comando-titulo" class="titulo">Uma frase sua. <em>Um comando</em> do agente.</h2>
+        <p class="lead">O Dia 100 é uma pasta que você abre no agente de IA que já usa. Ela traz as instruções, o método de roteiro e o motor de animação.</p>
+        <ol class="passos">
+          <li><h3>Abra a pasta no seu agente</h3><p>Na primeira vez, ele instala o que falta e roda o <code>doctor</code>, que confere o computador.</p></li>
+          <li><h3>Peça em uma frase</h3><p>Tema, duração e, se quiser, estilo e formato. O que faltar, o agente decide com os padrões do kit.</p></li>
+          <li><h3>Receba os arquivos</h3><p>Filme em 9:16 e 16:9, capas, legendas e o texto para publicar. Quer mudar algo? Peça em outra frase.</p></li>
+        </ol>
+      </div>
+
+      <figure class="log rv">
+        <blockquote class="log__pedido">
+          <p>Faça um vídeo de 45 segundos: acordei numa ilha deserta, estilo recorte.</p>
+          <footer>Você, para o agente</footer>
+        </blockquote>
+        <pre class="log__saida" tabindex="0" aria-label="Saída do comando criar"><code><b>$ node bin/dia100.mjs criar historias/ilha-deserta.json</b>
+roteiro ok: "Dia 1: acordei numa ilha deserta" · estilo recorte · formatos 16x9, 9x16
+  voz 10/13
+  voz 13/13
+linha do tempo: 00:43.67 · 2 cenas · 13 falas · voz: omni
+áudio mixado (voz, trilha, ambiente e efeitos)
+vídeo 16x9 pronto: 1920×1080, 1310 quadros em 35 s (8 processos)
+vídeo 9x16 pronto: 1080×1920, 1310 quadros em 32 s (8 processos)
+
+Pronto em 72.3 s · "Dia 1: acordei numa ilha deserta" · 00:43.67
+  video_16x9   saida/…/dia-1-acordei-numa-ilha-deserta-16x9.mp4
+  folha_16x9   saida/…/folha-16x9.jpg
+  video_9x16   saida/…/dia-1-acordei-numa-ilha-deserta-9x16.mp4
+  folha_9x16   saida/…/folha-9x16.jpg
+  capa_16x9    saida/…/capa-16x9.png
+  capa_9x16    saida/…/capa-9x16.png
+  legendas     saida/…/legendas.srt
+  publicar     saida/…/publicar.txt</code></pre>
+        <figcaption>Saída real do comando numa história que vem no kit, só com os caminhos encurtados. Medida num PC com placa de vídeo; o tempo varia com o computador.</figcaption>
+      </figure>
+    </div>
+
+    <dl class="ficha rv">
+      <div><dt>Funciona com</dt><dd data-agentes>Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf e qualquer agente que lê AGENTS.md.</dd></div>
+      <div><dt>Você precisa de</dt><dd>Um computador com Windows, macOS ou Linux, <b>Node.js</b> e <b>ffmpeg</b> (gratuitos) e internet para instalar. Placa de vídeo é opcional: só acelera a voz local.</dd></div>
+      <div><dt>Você não precisa</dt><dd>Desenhar, editar vídeo, gravar a própria voz nem comprar créditos de geração de imagem.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 5. O KIT -->
+<section class="secao secao--colada claro" id="kit" aria-labelledby="kit-titulo">
+  <div class="wrap">
+    <div class="cabeca rv">
+      <h2 id="kit-titulo" class="titulo">O que vem <em>na mochila</em></h2>
+      <p class="lead">Tudo abaixo foi desenhado e gravado pelo próprio motor, peça por peça. Escolha uma categoria e veja o que você leva.</p>
+    </div>
+
+    <div class="mochila rv" data-mochila>
+      <div class="mochila__abas" role="tablist" aria-label="Categorias do kit" data-mochila-abas></div>
+
+      <div class="prancha" id="prancha" role="tabpanel" tabindex="0" data-prancha hidden>
+        <header class="prancha__topo">
+          <p class="prancha__n" data-prancha-n aria-hidden="true">24</p>
+          <div class="prancha__titulo">
+            <h3 data-prancha-nome>Cenários</h3>
+            <p data-prancha-nota></p>
+          </div>
+          <div class="prancha__nav">
+            <button type="button" class="btn btn--contorno btn--icone" data-mochila-ant aria-label="Categoria anterior"><svg class="ic ic--vira" aria-hidden="true"><use href="#i-seta"/></svg></button>
+            <span class="prancha__pos" data-prancha-pos aria-hidden="true">1 / 12</span>
+            <button type="button" class="btn btn--contorno btn--icone" data-mochila-prox aria-label="Próxima categoria"><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></button>
+          </div>
+        </header>
+        <div class="prancha__corpo" data-prancha-corpo></div>
+        <div class="prancha__pe">
+          <button type="button" class="btn btn--contorno btn--pequeno" data-mochila-ant2><svg class="ic ic--vira" aria-hidden="true"><use href="#i-seta"/></svg><span>Anterior</span></button>
+          <button type="button" class="btn btn--contorno btn--pequeno" data-mochila-prox2><span data-mochila-prox-nome>Próxima</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Sem JavaScript, fica a lista de números do catálogo -->
+      <ul class="inventario" data-numeros>
+        <li><b>7</b><span>estilos visuais</span></li>
+        <li><b>2</b><span>formatos nativos</span><small>9:16 e 16:9</small></li>
+        <li><b>24</b><span>cenários</span><small>com opções</small></li>
+        <li><b>12</b><span>horários do dia</span></li>
+        <li><b>11</b><span>climas</span></li>
+        <li><b>17</b><span>personagens prontos</span><small>+ figurantes gerados</small></li>
+        <li><b>52</b><span>poses</span></li>
+        <li><b>24</b><span>expressões</span></li>
+        <li><b>38</b><span>criaturas animadas</span></li>
+        <li><b>81</b><span>objetos de cena</span></li>
+        <li><b>32</b><span>itens de mão</span></li>
+        <li><b>12</b><span>climas de trilha</span></li>
+        <li><b>59</b><span>efeitos sonoros</span></li>
+        <li><b>10</b><span>histórias prontas</span><small>+ modelos</small></li>
+        <li><b>3</b><span>idiomas com predefinições</span><small>PT · EN · ES</small></li>
+      </ul>
+    </div>
+
+    <div class="provas rv">
+      <figure class="prova prova--a">
+        <img src="media/kit-legenda.jpg" alt="Quadro de um filme vertical: a legenda em letras grandes no rodapé, com a palavra-chave em amarelo" loading="lazy" decoding="async" width="864" height="1080">
+        <figcaption><b>Legendas palavra a palavra.</b> Cada palavra entra no tempo exato da fala, com a palavra-chave em destaque. O <code>.srt</code> sai junto.</figcaption>
+      </figure>
+      <figure class="prova prova--b">
+        <img src="media/kit-hud.jpg" alt="Recorte de um quadro: painel com o dia, a hora, o local e o medidor de rações" loading="lazy" decoding="async" width="1200" height="600">
+        <figcaption><b>Contador de dias e medidores.</b> Dia, hora, local e recursos como rações e água, que caem ao longo da história.</figcaption>
+      </figure>
+      <figure class="prova prova--c">
+        <img src="media/kit-capa.jpg" alt="Capa em 16:9 gerada pelo motor" loading="lazy" decoding="async" width="960" height="540">
+        <figcaption><b>Capas automáticas.</b> Thumbnails nos dois formatos e um <code>publicar.txt</code> com título, descrição e capítulos.</figcaption>
+      </figure>
+    </div>
+
+    <dl class="recursos rv">
+      <div><dt>Narração neural, até com a sua voz</dt><dd>O OmniVoice roda no seu computador: voz de código aberto em mais de 600 idiomas. Grave 10 segundos e clone a sua própria voz. Sem ele, uma voz online entra sozinha.</dd></div>
+      <div><dt>Trilha e efeitos gerados por código</dt><dd>Música e sons nascem no próprio motor. Nada de biblioteca de terceiros nem direitos de música para resolver.</dd></div>
+      <div><dt>Dois formatos nativos</dt><dd>9:16 para <span data-plataformas-v>Shorts, TikTok, Reels e Kwai</span> e 16:9 para YouTube, em 1080p. No vertical, a câmera segue quem age.</dd></div>
+      <div><dt>Cortes verticais automáticos</dt><dd>Fez um filme longo? Um comando transforma cada capítulo num vídeo vertical separado.</dd></div>
+      <div><dt><span data-n="ideias">150</span> ideias de história</dt><dd>O comando <code>ideias</code> sorteia temas por nicho e formato. Escolha uma e peça o filme.</dd></div>
+      <div><dt>Sem custo por vídeo</dt><dd>Imagem, voz local, trilha e efeitos rodam no seu computador. Nenhum crédito de geração de imagem.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 6. PARA QUEM -->
+<section class="secao secao--colada claro" id="para-quem" aria-labelledby="para-quem-titulo">
+  <div class="wrap">
+    <div class="cabeca rv">
+      <h2 id="para-quem-titulo" class="titulo">Para quem é, sem rodeio</h2>
+    </div>
+    <div class="triagem rv">
+      <div class="triagem__col triagem__col--sim">
+        <h3>É para você, se</h3>
+        <ul class="lista-ic">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Quer um canal de histórias animadas sem aparecer e sem saber desenhar.</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Já usa, ou quer usar, um agente de IA no computador.</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Quer produzir com frequência sem pagar por vídeo gerado.</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Publica em vertical e horizontal e não quer montar duas versões.</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Gosta de mexer: personagens, cenários e roteiros são todos editáveis.</li>
+        </ul>
+      </div>
+      <div class="triagem__col triagem__col--nao">
+        <h3>Não é para você, se</h3>
+        <ul class="lista-ic">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Procura um aplicativo no navegador ou no celular. O Dia 100 roda no seu computador.</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Quer imagens realistas ou 3D. Aqui o visual é animação 2D desenhada por código.</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Espera garantia de visualizações ou de dinheiro. Ninguém honesto promete isso.</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Não quer instalar nada. É preciso Node.js e ffmpeg, ambos gratuitos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. OFERTA: a única faixa escura no meio do bloco claro -->
+<section class="secao escuro grao" id="comprar" aria-labelledby="oferta-titulo">
+  <div class="wrap">
+    <div class="oferta rv">
+      <div class="oferta__faixa" aria-hidden="true"></div>
+      <div class="oferta__grid">
+        <div class="oferta__texto">
+          <h2 id="oferta-titulo" class="titulo">Leve o estúdio inteiro</h2>
+          <ul class="lista-ic oferta__lista">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Motor Dia 100 completo, rodando no seu computador</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><span data-n="estilos">7</span> estilos, 2 formatos nativos e toda a biblioteca de cenários, personagens e criaturas</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Narração com OmniVoice local, clonagem da sua voz e voz online de reserva</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Trilhas e efeitos sonoros gerados por código</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Instruções para agentes (<code>AGENTS.md</code>) e guia de roteiro</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><span data-n="historias">10</span> histórias prontas para renderizar e modelos para começar</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Predefinições em português, inglês e espanhol</li>
+          </ul>
+        </div>
+        <div class="preco">
+          <p class="preco__de" data-preco-de hidden>De <s></s></p>
+          <p class="preco__valor"><span class="preco__moeda">R$</span><span class="preco__num" data-preco>67</span><span class="preco__cent" data-preco-cent>,00</span></p>
+          <p class="preco__parc" data-parcelas hidden></p>
+          <p class="preco__unico" data-unico>Pagamento único, sem mensalidade.</p>
+          <a class="btn btn--pq btn--grande btn--bloco" href="#comprar" data-checkout>Quero o Dia 100 <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <p class="garantia" data-garantia><b><span data-garantia-dias>7</span> dias de garantia.</b> Não gostou, peça o reembolso dentro do prazo.</p>
+          <p class="suporte" data-suporte hidden></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. DÚVIDAS -->
+<section class="secao claro" id="faq" aria-labelledby="faq-titulo">
+  <div class="wrap faq">
+    <div class="cabeca rv">
+      <h2 id="faq-titulo" class="titulo">Dúvidas de quem está chegando</h2>
+    </div>
+    <div class="faq__lista rv">
+      <details><summary>Preciso saber programar?</summary><p>Não. Quem escreve o roteiro e roda o comando é o agente. Você conversa com ele em português. Na primeira vez, ele também instala o necessário e roda o <code>doctor</code>, que aponta o que falta.</p></details>
+      <details><summary>Funciona no meu agente?</summary><p>Funciona em agentes que leem arquivos e rodam comandos no seu computador, como Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot e Windsurf. As instruções ficam num <code>AGENTS.md</code>, o padrão que esses agentes leem.</p></details>
+      <details><summary>Tem custo por vídeo?</summary><p>Não. Imagem, trilha e efeitos são gerados por código no seu computador. A voz OmniVoice também roda localmente. O único custo é o do agente de IA que você já usa.</p></details>
+      <details><summary>Posso usar a minha voz?</summary><p>Pode. Com o OmniVoice, uma gravação de uns 10 segundos basta para clonar a sua voz. Também há vozes prontas em português, inglês e espanhol. Clone só a sua própria voz, ou a de quem autorizou por escrito.</p></details>
+      <details><summary>Precisa de placa de vídeo?</summary><p>Não. A placa de vídeo é opcional e só deixa a voz local mais rápida. Sem ela, o filme sai do mesmo jeito, com a voz online de reserva ou com a local mais lenta.</p></details>
+      <details><summary>Em quais idiomas?</summary><p>O OmniVoice fala mais de 600 idiomas. O kit traz predefinições prontas (vozes e textos) para português, inglês e espanhol.</p></details>
+      <details><summary>Posso criar meus próprios personagens e cenários?</summary><p>Sim. Cada personagem troca cabelo, chapéu, roupa, porte, acessórios e cores, e o motor gera figurantes variados. Os cenários têm opções, horários e climas que se combinam. Você só descreve, o agente monta.</p></details>
+      <details><summary>Posso monetizar os vídeos?</summary><p>Os vídeos que você cria são seus, e a trilha e os efeitos são gerados pelo próprio motor, sem música de terceiros. Cada plataforma tem regras próprias de monetização e de conteúdo feito com IA, e cabe a você segui-las. Não prometemos visualizações nem ganhos.</p></details>
+      <details><summary>Como recebo?</summary><p>Depois da confirmação do pagamento, você recebe o acesso para baixar a pasta do Dia 100. Abra a pasta no seu agente e peça o primeiro vídeo.</p></details>
+      <details data-garantia><summary>E se eu não gostar?</summary><p>Você tem <span data-garantia-dias>7</span> dias de garantia. Peça o reembolso dentro desse prazo e o valor é devolvido.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape escuro">
+  <div class="wrap rodape__in">
+    <div class="rodape__marca">
+      <span class="marca marca--rodape" aria-hidden="true">
+        <svg class="marca__simbolo" viewBox="0 0 44 32"><g stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 5v22M13 5v22M20 5v22M27 5v22M2 22 31 9"/></g><circle cx="38.5" cy="7" r="3.5" class="marca__rec"/></svg>
+        <span class="marca__nome">DIA<b>100</b></span>
+      </span>
+      <p class="rodape__ano">© <span data-ano>2026</span> Dia 100</p>
+    </div>
+    <p class="aviso">O Dia 100 é um produto independente. Os resultados dependem de quem usa: do roteiro, da constância e das regras de cada plataforma. Não há promessa de visualizações, seguidores ou ganhos. YouTube, TikTok, Instagram, Kwai e os nomes de agentes de IA citados são marcas de seus respectivos donos, sem relação com este produto. Todos os vídeos e imagens desta página foram gerados pelo motor do Dia 100.</p>
+    <p class="rodape__suporte" data-suporte hidden></p>
+  </div>
+</footer>
+
+<div class="barra-cta" data-barra-cta hidden>
+  <p><span class="barra-cta__nome">Dia 100</span> <b data-preco-curto>R$ 67</b></p>
+  <a class="btn btn--pq" href="#comprar" data-checkout>Quero o Dia 100</a>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
