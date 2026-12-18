@@ -24,11 +24,11 @@ window.DIA100 = {
   numeros: [
     {valor: 23, rotulo: "estilos visuais"},
     {valor: 2, rotulo: "formatos nativos", detalhe: "9:16 e 16:9"},
-    {valor: 34, rotulo: "cenários", detalhe: "com opções"},
+    {valor: 38, rotulo: "cenários", detalhe: "com opções"},
     {valor: 12, rotulo: "horários do dia"},
     {valor: 11, rotulo: "climas"},
     {valor: 23, rotulo: "personagens prontos", detalhe: "+ figurantes gerados"},
-    {valor: 58, rotulo: "poses"},
+    {valor: 61, rotulo: "poses"},
     {valor: 29, rotulo: "expressões"},
     {valor: 41, rotulo: "criaturas animadas"},
     {valor: 81, rotulo: "objetos de cena"},
@@ -37,8 +37,8 @@ window.DIA100 = {
     {valor: 59, rotulo: "efeitos sonoros"},
     {valor: 17, rotulo: "sons de ambiente"},
     {valor: 16, rotulo: "vozes locais", detalhe: "+ a sua, clonada"},
-    {valor: 13, rotulo: "histórias prontas", detalhe: "+ modelos"},
-    {valor: 216, rotulo: "ideias de história"},
+    {valor: 19, rotulo: "histórias prontas", detalhe: "+ modelos"},
+    {valor: 222, rotulo: "ideias de história"},
     {valor: 3, rotulo: "idiomas com predefinições", detalhe: "PT · EN · ES"}
   ],
 
@@ -57,6 +57,12 @@ window.DIA100 = {
   // filme-<slug>-9x16.mp4, filme-<slug>-16x9.mp4, filme-<slug>.jpg (pôster), capa-<slug>-16x9.jpg
   // Campos opcionais (video9x16, video16x9, poster, capa) substituem os nomes padrão.
   filmes: [
+    {"slug":"assembleia","titulo":"O prefeito do buraco","estilo":"Recorte cômico","duracao":60,"formatos":["9x16"]},
+    {"slug":"atalho","titulo":"A corrida de um passo","estilo":"Stickman","duracao":60,"formatos":["9x16"]},
+    {"slug":"vestigio","titulo":"A mão que ficou na pedra","estilo":"Pré-histórico","duracao":60,"formatos":["9x16"]},
+    {"slug":"frequencia","titulo":"A voz de amanhã","estilo":"Prisma","duracao":60,"formatos":["9x16"]},
+    {"slug":"aplauso","titulo":"O último aplauso","estilo":"Bloco","duracao":60,"formatos":["9x16"]},
+    {"slug":"espelho","titulo":"Meu reflexo pediu demissão","estilo":"Mola","duracao":60,"formatos":["9x16"]},
     {"slug":"sinal","titulo":"Três piscadas no mar","estilo":"Guache marinho","duracao":60,"formatos":["9x16"]},
     {"slug":"ilusionismo","titulo":"O truque das duas mangas","estilo":"Teatro de madeira","duracao":60,"formatos":["9x16"]},
     {"slug":"rodizio","titulo":"O sushi de quatro mil reais","estilo":"Bento retrô","duracao":60,"formatos":["9x16"]},

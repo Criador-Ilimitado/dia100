@@ -109,7 +109,7 @@
   <div class="wrap">
     <div class="cabeca">
       <h2 class="titulo" id="vt-heading">Uma história, <em>23 estilos</em></h2>
-      <p class="lead">Escolha uma das 25 estruturas e compare o mesmo quadro nos dois formatos.</p>
+      <p class="lead">Explore 31 estruturas em dois formatos. Nos seis novos curtas, troque também o desenho do protagonista.</p>
     </div>
     <div class="vt-work">
       <div>
@@ -120,15 +120,21 @@
             <button type="button" aria-pressed="false" value="9x16">9:16</button>
           </div>
         </div>
+        <div id="vt-rigs" role="group" aria-label="Desenho do protagonista"></div>
         <figure class="vt-screen">
-          <img id="vt-frame" loading="lazy" src="vitrine/quadros/sinal_mare_16x9.jpg" alt="Três piscadas no mar">
+          <img id="vt-frame" loading="lazy" src="vitrine/quadros/assembleia_recorte_16x9.jpg" alt="O prefeito do buraco">
         </figure>
         <div class="vt-info" aria-live="polite">
-          <h3 id="vt-title">Três piscadas no mar</h3>
+          <h3 id="vt-title">O prefeito do buraco</h3>
           <p id="vt-detail"></p>
         </div>
         <a id="vt-edit" class="btn btn--pq" href="vitrine/index.html">Editar roteiro</a>
-        <p class="vt-note">A demonstração inclui três roteiros editáveis. Para renderizar o vídeo, use o kit no computador.</p>
+        <details id="vt-motion">
+          <summary>Comparar os seis personagens em movimento</summary>
+          <video controls playsinline muted loop preload="none" poster="media/elenco.jpg" src="media/elenco.mp4" aria-label="Comparação silenciosa dos seis desenhos em cinco movimentos"></video>
+          <p>Os seis personagens acenam, caminham, aplaudem, dançam e gingam na mesma sequência.</p>
+        </details>
+        <p class="vt-note">A demonstração inclui nove roteiros editáveis. Para renderizar o vídeo, use o kit no computador.</p>
       </div>
       <div class="vt-picker">
         <h3>Estilo visual</h3>
@@ -283,18 +289,18 @@ Pronto em 72.3 s · "Dia 1: acordei numa ilha deserta" · 00:43.67
       <ul class="inventario" data-numeros>
         <li><b>23</b><span>estilos visuais</span></li>
         <li><b>2</b><span>formatos nativos</span><small>9:16 e 16:9</small></li>
-        <li><b>34</b><span>cenários</span><small>com opções</small></li>
+        <li><b>38</b><span>cenários</span><small>com opções</small></li>
         <li><b>12</b><span>horários do dia</span></li>
         <li><b>11</b><span>climas</span></li>
         <li><b>23</b><span>personagens prontos</span><small>+ figurantes gerados</small></li>
-        <li><b>58</b><span>poses</span></li>
+        <li><b>61</b><span>poses</span></li>
         <li><b>29</b><span>expressões</span></li>
         <li><b>41</b><span>criaturas animadas</span></li>
         <li><b>81</b><span>objetos de cena</span></li>
         <li><b>39</b><span>itens de mão</span></li>
         <li><b>12</b><span>climas de trilha</span></li>
         <li><b>59</b><span>efeitos sonoros</span></li>
-        <li><b>13</b><span>histórias prontas</span><small>+ modelos</small></li>
+        <li><b>19</b><span>histórias prontas</span><small>+ modelos</small></li>
         <li><b>3</b><span>idiomas com predefinições</span><small>PT · EN · ES</small></li>
       </ul>
     </div>
@@ -319,7 +325,7 @@ Pronto em 72.3 s · "Dia 1: acordei numa ilha deserta" · 00:43.67
       <div><dt>Trilha e efeitos gerados por código</dt><dd>Música e sons nascem no próprio motor. Nada de biblioteca de terceiros nem direitos de música para resolver.</dd></div>
       <div><dt>Dois formatos nativos</dt><dd>9:16 para <span data-plataformas-v>Shorts, TikTok, Reels e Kwai</span> e 16:9 para YouTube, em 1080p. No vertical, a câmera segue quem age.</dd></div>
       <div><dt>Cortes verticais automáticos</dt><dd>Fez um filme longo? Um comando transforma cada capítulo num vídeo vertical separado.</dd></div>
-      <div><dt><span data-n="ideias">216</span> ideias de história</dt><dd>O comando <code>ideias</code> sorteia temas por nicho e formato. Escolha uma e peça o filme.</dd></div>
+      <div><dt><span data-n="ideias">222</span> ideias de história</dt><dd>O comando <code>ideias</code> sorteia temas por nicho e formato. Escolha uma e peça o filme.</dd></div>
       <div><dt>Sem custo por vídeo</dt><dd>Imagem, voz local, trilha e efeitos rodam no seu computador. Nenhum crédito de geração de imagem.</dd></div>
     </dl>
   </div>
@@ -369,7 +375,7 @@ Pronto em 72.3 s · "Dia 1: acordei numa ilha deserta" · 00:43.67
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Narração com OmniVoice local, clonagem da sua voz e voz online de reserva</li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Trilhas e efeitos sonoros gerados por código</li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Instruções para agentes (<code>AGENTS.md</code>) e guia de roteiro</span></li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><span data-n="historias">13</span> histórias prontas para renderizar e modelos para começar</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><span data-n="historias">19</span> histórias prontas para renderizar e modelos para começar</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Predefinições em português, inglês e espanhol</li>
           </ul>
         </div>
