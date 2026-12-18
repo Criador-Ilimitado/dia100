@@ -327,7 +327,131 @@
           (meta ? '<p class="filme__meta">' + esc(meta) + "</p>" : "") + "</div></article>";
       }).join("");
     }
+    var nav = $(".filmes-nav"), cards = $$(".filme",box);
+    if (!nav || !cards.length) return;
+    var ant = $("[data-ant]",nav), prox = $("[data-prox]",nav);
+    var faixa = $("[data-faixa]",nav), barra = $(".filmes-trilho div",nav);
+    var drag = null, frame = 0, destino = 0, bloquear = false, passo = 0, limite = 0;
     var tocando = null;
+    function atualizar() {
+      if (!passo) return;
+      var x = Math.max(0,Math.min(limite,box.scrollLeft));
+      var inicio = Math.round(x / passo);
+      var visiveis = Math.max(1,Math.floor((box.clientWidth + passo - cards[0].offsetWidth + 1) / passo));
+      var fim = Math.min(cards.length, inicio + visiveis);
+      if (x >= limite-1) { fim = cards.length; inicio = fim-visiveis; }
+      var texto = (inicio+1) + (fim>inicio+1 ? "–"+fim : "") + " / " + cards.length;
+      if (faixa.textContent !== texto) faixa.textContent = texto;
+      ant.disabled = x<=1;
+      prox.disabled = x>=limite-1;
+      barra.style.transform = "translateX(" + (100*x / box.clientWidth) + "%)";
+    }
+    function cancelar() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      box.classList.remove("em-movimento");
+    }
+    function medir() {
+      cancelar();
+      limite = Math.max(0,box.scrollWidth-box.clientWidth);
+      nav.hidden = limite<2;
+      if (cards.length<2) return;
+      passo = cards[1].getBoundingClientRect().left-cards[0].getBoundingClientRect().left;
+      barra.style.width = (100*box.clientWidth/box.scrollWidth)+"%";
+      atualizar();
+    }
+    function encaixar(x) {
+      var antes = Math.floor(x/passo)*passo;
+      var depois = Math.min(limite,antes+passo);
+      return Math.max(0,Math.min(limite,x-antes<depois-x ? antes : depois));
+    }
+    function deslizar(x, velocidade) {
+      cancelAnimationFrame(frame);
+      var origem = box.scrollLeft;
+      destino = encaixar(x);
+      var delta = destino-origem;
+      if (reduz || Math.abs(delta)<1) {
+        box.scrollLeft = destino;
+        cancelar(); atualizar(); return;
+      }
+      box.classList.add("em-movimento");
+      var tempo = performance.now();
+      var dur = Math.min(640,265+Math.abs(delta)*0.46);
+      // Hermite com velocidade final zero e inclinação inicial limitada para não ultrapassar o destino.
+      var v = velocidade == null ? 2.4 : Math.max(0,Math.min(3,velocidade*dur/delta));
+      function mover(agora) {
+        var u = Math.max(0,Math.min(1,(agora-tempo)/dur));
+        box.scrollLeft = origem+delta*(u*u*(3-2*u)+v*u*(1-u)*(1-u));
+        if (u<1) frame = requestAnimationFrame(mover);
+        else { cancelar(); atualizar(); }
+      }
+      frame = requestAnimationFrame(mover);
+    }
+    function avancar(dir) {
+      var x = frame ? destino : box.scrollLeft;
+      var i = dir>0 ? Math.floor((x+1)/passo)+1 : Math.ceil((x-1)/passo)-1;
+      deslizar(i*passo);
+    }
+    ant.onclick = function(){ avancar(-1); };
+    prox.onclick = function(){ avancar(1); };
+    box.addEventListener("keydown",function(ev){
+      if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      if (ev.key==="ArrowLeft") avancar(-1);
+      else if(ev.key==="ArrowRight") avancar(1);
+      else if(ev.key==="Home") deslizar(0);
+      else if(ev.key==="End") deslizar(limite);
+      else return;
+      ev.preventDefault();
+    });
+    box.addEventListener("scroll",atualizar,{passive:true});
+    box.addEventListener("wheel",function(){if(frame)cancelar();},{passive:true});
+    box.addEventListener("dragstart",function(ev){ev.preventDefault();});
+    box.addEventListener("pointerdown",function(ev){
+      bloquear = false;
+      if (!ev.isPrimary || ev.button!==0) return;
+      // Toque usa a inércia e o encaixe nativos sem bloquear a rolagem da página.
+      if (ev.pointerType==="touch") { cancelar(); return; }
+      if (frame) { cancelAnimationFrame(frame); frame=0; }
+      drag = {id:ev.pointerId, x:ev.clientX, origem:box.scrollLeft, ultimo:ev.clientX, t:ev.timeStamp, v:0, ativo:false};
+    });
+    window.addEventListener("pointermove",function(ev){
+      if (!drag || drag.id!==ev.pointerId) return;
+      var dx=drag.x-ev.clientX;
+      if (!drag.ativo) {
+        if (Math.abs(dx)<6) return;
+        drag.ativo=true;
+        box.setPointerCapture(ev.pointerId);
+        box.classList.add("em-movimento","arrastando");
+        if(tocando) parar(tocando);
+      }
+      var dt=Math.max(1,ev.timeStamp-drag.t);
+      var peso=1-Math.exp(-dt/35);
+      drag.v+=peso*((drag.ultimo-ev.clientX)/dt-drag.v);
+      drag.t=ev.timeStamp;
+      drag.ultimo=ev.clientX;
+      box.scrollLeft=drag.origem+dx;
+    });
+    function soltar(ev) {
+      if (!drag || ev.pointerId!==drag.id) return;
+      var d=drag;
+      drag=null;
+      box.classList.remove("arrastando");
+      if (!d.ativo) { if(box.classList.contains("em-movimento"))deslizar(box.scrollLeft); return; }
+      bloquear=true;
+      var v=ev.type==="pointerup" ? d.v*Math.exp(-Math.max(0,ev.timeStamp-d.t)/65) : 0;
+      var impulso=reduz ? 0 : Math.max(-passo*3,Math.min(passo*3,v*175));
+      deslizar(box.scrollLeft+impulso,v);
+    }
+    window.addEventListener("pointerup",soltar);
+    window.addEventListener("pointercancel",soltar);
+    window.addEventListener("blur",function(){if(drag)soltar({pointerId:drag.id});});
+    box.addEventListener("lostpointercapture",soltar);
+    box.addEventListener("click",function(ev){
+      if(bloquear && ev.detail) { ev.preventDefault(); ev.stopPropagation(); }
+    },true);
+    medir();
+    if(window.ResizeObserver) new ResizeObserver(medir).observe(box);
+    else window.addEventListener("resize",medir);
     function parar(card) {
       var v = card.querySelector("video");
       if (v) v.pause();
@@ -355,14 +479,10 @@
       card.closest(".filme").classList.add("is-tocando");
       tocando = card;
     }
-    var fino = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     $$(".filme__tela", box).forEach(function (card) {
       if (!card.getAttribute("data-video")) return;
       card.addEventListener("click", function () { card.closest(".filme").classList.contains("is-tocando") ? parar(card) : play(card); });
-      if (fino) {
-        card.addEventListener("mouseenter", function () { play(card); });
-        card.addEventListener("mouseleave", function () { parar(card); });
-      }
+
     });
     if (temIO) {
       var obs = new IntersectionObserver(function (es) {

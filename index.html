@@ -20,7 +20,7 @@
 <link rel="canonical" href="https://criador-ilimitado.github.io/dia100/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f0d0b'/%3E%3Cg stroke='%23ffd60a' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M14 14v36M24 14v36M34 14v36M44 14v36M8 42 52 20'/%3E%3C/g%3E%3Ccircle cx='54' cy='12' r='5' fill='%23ff3b30'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Anton_400Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=carrossel1">
 <link rel="stylesheet" href="css/vitrine.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -185,10 +185,16 @@
   <div class="wrap">
     <div class="cabeca rv">
       <h2 id="exemplos-titulo" class="titulo">Saídos do motor, <em>sem retoque</em></h2>
-      <p class="lead">Cada filme foi criado com um roteiro do kit. Selecione uma capa para assistir.</p>
+      <p class="lead">Arraste para explorar os filmes. Selecione uma capa para assistir.</p>
     </div>
 
-    <div class="filmes rv" data-filmes>
+    <div class="filmes-nav" hidden>
+      <span data-faixa></span>
+      <div class="filmes-trilho" aria-hidden="true"><div></div></div>
+      <button type="button" class="btn btn--contorno btn--icone" aria-controls="galeria-filmes" aria-label="Filmes anteriores" data-ant><svg class="ic ic--vira" aria-hidden="true"><use href="#i-seta"/></svg></button>
+      <button type="button" class="btn btn--contorno btn--icone" aria-controls="galeria-filmes" aria-label="Próximos filmes" data-prox><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></button>
+    </div>
+    <div class="filmes rv" data-filmes id="galeria-filmes" role="region" aria-roledescription="carrossel" aria-labelledby="exemplos-titulo" tabindex="0">
       <article class="filme">
         <button type="button" class="filme__tela tela r9" aria-label="Assistir: Dia 39: o mercado não estava vazio">
           <span class="sem-sinal" aria-hidden="true"><span>SEM SINAL</span></span>
@@ -437,7 +443,7 @@ Pronto em 72.3 s · "Dia 1: acordei numa ilha deserta" · 00:43.67
 
 <script src="js/config.js"></script>
 <script src="js/kit.js"></script>
-<script src="js/app.js"></script>
+<script src="js/app.js?v=carrossel1"></script>
 <script src="vitrine/catalogo.js"></script>
 <script src="js/vitrine.js"></script>
 </body>
