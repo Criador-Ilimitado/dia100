@@ -1,8 +1,8 @@
-/* Dia 100 · comportamento da página. A página funciona sem este arquivo; ele só melhora. */
+/* Animaker Pro · comportamento da página. A página funciona sem este arquivo; ele só melhora. */
 (function () {
   "use strict";
 
-  var cfg = window.DIA100 || {};
+  var cfg = window.ANIMAKER || {};
   var oferta = cfg.oferta || {};
   var doc = document;
   var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -24,12 +24,6 @@
     s = Math.round(Number(s) || 0);
     return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
   }
-  /* "a, b e c" */
-  function lista(itens) {
-    if (itens.length < 2) return itens.join("");
-    return itens.slice(0, -1).join(", ") + " e " + itens[itens.length - 1];
-  }
-
   /* ---------------- Oferta e textos do config ---------------- */
   function aplicarOferta() {
     if (!vazio(oferta.checkoutUrl)) {
@@ -77,20 +71,11 @@
           (n.detalhe ? "<small>" + esc(n.detalhe) + "</small>" : "") + "</li>";
       }).join("");
     }
-    function achar(re) { return (nums || []).filter(function (n) { return re.test(n.rotulo); })[0]; }
-    var total = achar(/estilos visuais/i);
-    if (total) $$('[data-n="estilos"]').forEach(function (el) { el.textContent = total.valor; });
-    var hist = achar(/hist[óo]rias prontas/i);
-    if (hist) $$('[data-n="historias"]').forEach(function (el) { el.textContent = hist.valor; });
-    var ideias = achar(/ideias/i);
-    if (ideias) $$('[data-n="ideias"]').forEach(function (el) { el.textContent = ideias.valor; });
-  }
-
-  function aplicarListas() {
-    var ag = $("[data-agentes]");
-    if (ag && cfg.agentes && cfg.agentes.length) ag.textContent = lista(cfg.agentes) + ".";
-    var pv = $("[data-plataformas-v]");
-    if (pv && cfg.plataformasVerticais && cfg.plataformasVerticais.length) pv.textContent = lista(cfg.plataformasVerticais);
+    var NUMEROS = { estilos: /estilos visuais/i, cenarios: /^cen[áa]rios/i, estruturas: /estruturas/i, roteiros: /roteiros prontos/i, ideias: /ideias/i };
+    $$("[data-n]").forEach(function (el) {
+      var n = (nums || []).filter(function (x) { return NUMEROS[el.getAttribute("data-n")].test(x.rotulo); })[0];
+      if (n) el.textContent = n.valor;
+    });
   }
 
   /* ---------------- Mídia: estado vazio e carregamento preguiçoso ---------------- */
@@ -164,27 +149,7 @@
     });
   }
 
-  /* ---------------- Hero: contador e som ---------------- */
-  function contador() {
-    var odo = $(".odo");
-    if (!odo || reduz) return;
-    var cols = $$(".odo__col", odo);
-    function mostrar(n) {
-      var s = String(n).padStart(3, "0");
-      cols.forEach(function (c, i) { c.style.setProperty("--d", s[i]); });
-    }
-    mostrar(1);
-    var dur = 2400, t0 = null;
-    function passo(t) {
-      if (t0 === null) t0 = t;
-      var k = Math.min(1, (t - t0) / dur);
-      var e = 1 - Math.pow(1 - k, 3);
-      mostrar(Math.max(1, Math.round(1 + e * 99)));
-      if (k < 1) requestAnimationFrame(passo);
-    }
-    setTimeout(function () { requestAnimationFrame(passo); }, 400);
-  }
-
+  /* ---------------- Hero: som ---------------- */
   function hero() {
     var grande = $("#video-hero");
     var espelho = $("[data-espelho]");
@@ -207,7 +172,7 @@
       uso.setAttribute("href", ligado ? "#i-som" : "#i-mudo");
     }
     estado(false);
-    doc.addEventListener("dia100:silencio", function () { if (!grande.muted) { grande.muted = true; estado(false); } });
+    doc.addEventListener("animaker:silencio", function () { if (!grande.muted) { grande.muted = true; estado(false); } });
     botao.addEventListener("click", function () {
       var ligar = grande.muted;
       if (ligar) {
@@ -340,7 +305,7 @@
       var visiveis = Math.max(1,Math.floor((box.clientWidth + passo - cards[0].offsetWidth + 1) / passo));
       var fim = Math.min(cards.length, inicio + visiveis);
       if (x >= limite-1) { fim = cards.length; inicio = fim-visiveis; }
-      var texto = (inicio+1) + (fim>inicio+1 ? "–"+fim : "") + " / " + cards.length;
+      var texto = (inicio+1) + (fim>inicio+1 ? " a "+fim : "") + " de " + cards.length;
       if (faixa.textContent !== texto) faixa.textContent = texto;
       ant.disabled = x<=1;
       prox.disabled = x>=limite-1;
@@ -495,7 +460,7 @@
   /* ---------------- Mochila: carrossel de pranchas com tudo o que vem no kit ---------------- */
   function mochila() {
     var raiz = $("[data-mochila]");
-    var kit = window.DIA100_KIT;
+    var kit = window.ANIMAKER_KIT;
     if (!raiz || !kit || !kit.length) return;
     var abas = $("[data-mochila-abas]", raiz);
     var painel = $("[data-prancha]", raiz);
@@ -560,7 +525,7 @@
       elN.textContent = p.n;
       elNome.textContent = p.nome;
       elNota.textContent = p.nota || "";
-      elPos.textContent = (i + 1) + " / " + kit.length;
+      elPos.textContent = (i + 1) + " de " + kit.length;
       if (elProx) elProx.textContent = "Próxima: " + kit[(i + 1) % kit.length].nome;
       corpo.innerHTML = grade(p);
       corpo.classList.remove("entra-d", "entra-e");
@@ -615,7 +580,7 @@
         audio.addEventListener("ended", pararSom);
         audio.addEventListener("error", pararSom);
       }
-      doc.dispatchEvent(new Event("dia100:silencio"));
+      doc.dispatchEvent(new Event("animaker:silencio"));
       audio.src = b.getAttribute("data-som");
       tocando = b;
       b.classList.add("is-tocando");
@@ -661,28 +626,56 @@
 
   function barraFixa() {
     var barra = $("[data-barra-cta]");
-    var heroSec = $("#hero");
-    var compra = $("#comprar");
-    if (!barra || !heroSec || !temIO) return;
+    if (!barra || !temIO) return;
     barra.hidden = false;
-    var noHero = true, naCompra = false;
-    function atualiza() { barra.classList.toggle("is-on", !noHero && !naCompra); }
-    new IntersectionObserver(function (es) { noHero = es[0].isIntersecting; atualiza(); }, { threshold: 0.05 }).observe(heroSec);
-    if (compra) new IntersectionObserver(function (es) { naCompra = es[0].isIntersecting; atualiza(); }, { threshold: 0.1 }).observe(compra);
+    // some onde a página já mostra um botão de compra grande
+    var escondem = $$("#inicio, #comprar, #fim");
+    var visiveis = new Set(escondem.slice(0, 1));
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); });
+      barra.classList.toggle("is-on", !visiveis.size);
+    }, { threshold: 0.05 });
+    escondem.forEach(function (el) { obs.observe(el); });
+  }
+
+  /* ---------------- Demonstração: uma tela por vez; sem JavaScript ficam as quatro ---------------- */
+  function demonstracao() {
+    var raiz = $("[data-demo]");
+    if (!raiz) return;
+    var abas = $$("[data-aba]", raiz), paineis = $$("[data-painel]", raiz);
+    function mostrar(i) {
+      abas.forEach(function (a, k) { a.setAttribute("aria-selected", String(k === i)); a.tabIndex = k === i ? 0 : -1; });
+      paineis.forEach(function (p, k) { p.hidden = k !== i; });
+    }
+    $(".demo__abas", raiz).setAttribute("role", "tablist");
+    abas.forEach(function (a, i) {
+      a.setAttribute("role", "tab");
+      a.setAttribute("aria-controls", paineis[i].id);
+      paineis[i].setAttribute("role", "tabpanel");
+      a.addEventListener("click", function (ev) { ev.preventDefault(); mostrar(i); });
+      a.addEventListener("keydown", function (ev) {
+        var d = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+        if (ev.key === " ") { ev.preventDefault(); mostrar(i); }
+        if (!d) return;
+        ev.preventDefault();
+        var j = (i + d + abas.length) % abas.length;
+        mostrar(j); abas[j].focus();
+      });
+    });
+    mostrar(0);
   }
 
   /* ---------------- Início ---------------- */
   aplicarOferta();
   aplicarNumeros();
-  aplicarListas();
   estilos();
   galeria();
   mochila();
+  demonstracao();
   entradas();
   monitores();
   $$("img.tela__v").forEach(vigiarImagem);
   $$("video[data-ambiente]").forEach(ambiente);
   hero();
-  contador();
   barraFixa();
 })();

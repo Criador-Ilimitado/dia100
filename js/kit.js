@@ -1,5 +1,5 @@
-/* Dia 100 · o que vem na mochila. Gerado por tools/lp-kit.mjs a partir do catálogo do motor. Não edite à mão. */
-window.DIA100_KIT = [
+/* Animaker Pro · o que vem na mochila. Gerado por tools/lp-kit.mjs a partir do catálogo do motor. Não edite à mão. */
+window.ANIMAKER_KIT = [
  {
   "id": "cenarios",
   "nome": "Cenários",
@@ -28,9 +28,64 @@ window.DIA100_KIT = [
     "img": "media/kit/cenario-corredor.webp"
    },
    {
+    "id": "cafe",
+    "nome": "Cafeteria",
+    "img": "media/kit/cenario-cafe.webp"
+   },
+   {
+    "id": "sala-de-aula",
+    "nome": "Sala de aula",
+    "img": "media/kit/cenario-sala-de-aula.webp"
+   },
+   {
+    "id": "escritorio",
+    "nome": "Escritório",
+    "img": "media/kit/cenario-escritorio.webp"
+   },
+   {
+    "id": "praca",
+    "nome": "Praça",
+    "img": "media/kit/cenario-praca.webp"
+   },
+   {
+    "id": "calcada",
+    "nome": "Calçada em obras",
+    "img": "media/kit/cenario-calcada.webp"
+   },
+   {
+    "id": "largada",
+    "nome": "Circuito na fazenda",
+    "img": "media/kit/cenario-largada.webp"
+   },
+   {
+    "id": "painel-rupestre",
+    "nome": "Paredão de ocre",
+    "img": "media/kit/cenario-painel-rupestre.webp"
+   },
+   {
+    "id": "cais",
+    "nome": "Cais ao luar",
+    "img": "media/kit/cenario-cais.webp"
+   },
+   {
+    "id": "ribalta",
+    "nome": "Palco de veludo",
+    "img": "media/kit/cenario-ribalta.webp"
+   },
+   {
+    "id": "sushi",
+    "nome": "Bar de sushi",
+    "img": "media/kit/cenario-sushi.webp"
+   },
+   {
     "id": "deserto",
     "nome": "Deserto",
     "img": "media/kit/cenario-deserto.webp"
+   },
+   {
+    "id": "espelho",
+    "nome": "Camarim retrô",
+    "img": "media/kit/cenario-espelho.webp"
    },
    {
     "id": "estrada",
@@ -51,6 +106,21 @@ window.DIA100_KIT = [
     "id": "floresta",
     "nome": "Floresta",
     "img": "media/kit/cenario-floresta.webp"
+   },
+   {
+    "id": "pista-pop",
+    "nome": "Pista de dança",
+    "img": "media/kit/cenario-pista-pop.webp"
+   },
+   {
+    "id": "terminal-bit",
+    "nome": "Terminal de energia",
+    "img": "media/kit/cenario-terminal-bit.webp"
+   },
+   {
+    "id": "andar-zero",
+    "nome": "Saguão infinito",
+    "img": "media/kit/cenario-andar-zero.webp"
    },
    {
     "id": "fundo-do-mar",
@@ -128,7 +198,7 @@ window.DIA100_KIT = [
     "img": "media/kit/cenario-telhado.webp"
    }
   ],
-  "n": 24
+  "n": 38
  },
  {
   "id": "personagens",
@@ -137,6 +207,36 @@ window.DIA100_KIT = [
   "rotulos": true,
   "nota": "Prontos para usar. Troque cabelo, chapéu, roupa, porte e cores, ou peça figurantes gerados.",
   "itens": [
+   {
+    "id": "barista",
+    "nome": "Bento",
+    "img": "media/kit/personagem-barista.webp"
+   },
+   {
+    "id": "professora",
+    "nome": "Rosa",
+    "img": "media/kit/personagem-professora.webp"
+   },
+   {
+    "id": "aluna",
+    "nome": "Nina",
+    "img": "media/kit/personagem-aluna.webp"
+   },
+   {
+    "id": "artista",
+    "nome": "Sol",
+    "img": "media/kit/personagem-artista.webp"
+   },
+   {
+    "id": "reporter",
+    "nome": "Ivo",
+    "img": "media/kit/personagem-reporter.webp"
+   },
+   {
+    "id": "diretor",
+    "nome": "Raul",
+    "img": "media/kit/personagem-diretor.webp"
+   },
    {
     "id": "heroi",
     "nome": "Dante",
@@ -223,7 +323,7 @@ window.DIA100_KIT = [
     "img": "media/kit/personagem-robo.webp"
    }
   ],
-  "n": 17
+  "n": 23
  },
  {
   "id": "poses",
@@ -232,6 +332,21 @@ window.DIA100_KIT = [
   "rotulos": false,
   "nota": "O motor anima a passagem de uma pose para a outra. O passo acompanha a distância, sem pé escorregando.",
   "itens": [
+   {
+    "id": "aplaudindo",
+    "nome": "Aplaudindo",
+    "img": "media/kit/pose-aplaudindo.webp"
+   },
+   {
+    "id": "bailando",
+    "nome": "Bailando",
+    "img": "media/kit/pose-bailando.webp"
+   },
+   {
+    "id": "gingando",
+    "nome": "Gingando",
+    "img": "media/kit/pose-gingando.webp"
+   },
    {
     "id": "parado",
     "nome": "Parado",
@@ -443,6 +558,36 @@ window.DIA100_KIT = [
     "img": "media/kit/pose-lendo.webp"
    },
    {
+    "id": "ouvindo",
+    "nome": "Ouvindo",
+    "img": "media/kit/pose-ouvindo.webp"
+   },
+   {
+    "id": "argumentando",
+    "nome": "Argumentando",
+    "img": "media/kit/pose-argumentando.webp"
+   },
+   {
+    "id": "recusando",
+    "nome": "Recusando",
+    "img": "media/kit/pose-recusando.webp"
+   },
+   {
+    "id": "oferecendo",
+    "nome": "Oferecendo",
+    "img": "media/kit/pose-oferecendo.webp"
+   },
+   {
+    "id": "rindo",
+    "nome": "Rindo",
+    "img": "media/kit/pose-rindo.webp"
+   },
+   {
+    "id": "anotando",
+    "nome": "Anotando",
+    "img": "media/kit/pose-anotando.webp"
+   },
+   {
     "id": "falando",
     "nome": "Falando",
     "img": "media/kit/pose-falando.webp"
@@ -493,7 +638,7 @@ window.DIA100_KIT = [
     "img": "media/kit/pose-correndo.webp"
    }
   ],
-  "n": 52
+  "n": 61
  },
  {
   "id": "expressoes",
@@ -506,6 +651,31 @@ window.DIA100_KIT = [
     "id": "neutro",
     "nome": "Neutro",
     "img": "media/kit/expressao-neutro.webp"
+   },
+   {
+    "id": "curioso",
+    "nome": "Curioso",
+    "img": "media/kit/expressao-curioso.webp"
+   },
+   {
+    "id": "ironico",
+    "nome": "Ironico",
+    "img": "media/kit/expressao-ironico.webp"
+   },
+   {
+    "id": "timido",
+    "nome": "Timido",
+    "img": "media/kit/expressao-timido.webp"
+   },
+   {
+    "id": "gargalhando",
+    "nome": "Gargalhando",
+    "img": "media/kit/expressao-gargalhando.webp"
+   },
+   {
+    "id": "entediado",
+    "nome": "Entediado",
+    "img": "media/kit/expressao-entediado.webp"
    },
    {
     "id": "feliz",
@@ -623,7 +793,7 @@ window.DIA100_KIT = [
     "img": "media/kit/expressao-frio.webp"
    }
   ],
-  "n": 24
+  "n": 29
  },
  {
   "id": "criaturas",
@@ -706,6 +876,21 @@ window.DIA100_KIT = [
     "id": "morcego",
     "nome": "Morcego",
     "img": "media/kit/criatura-morcego.webp"
+   },
+   {
+    "id": "pipo-pera",
+    "nome": "Pipo, a pera dançarina",
+    "img": "media/kit/criatura-pipo-pera.webp"
+   },
+   {
+    "id": "bit-caixa",
+    "nome": "Bit, o robô de blocos",
+    "img": "media/kit/criatura-bit-caixa.webp"
+   },
+   {
+    "id": "vigia",
+    "nome": "O vigia de sombra",
+    "img": "media/kit/criatura-vigia.webp"
    },
    {
     "id": "cobra",
@@ -823,7 +1008,7 @@ window.DIA100_KIT = [
     "img": "media/kit/criatura-zumbi-cao.webp"
    }
   ],
-  "n": 38
+  "n": 41
  },
  {
   "id": "objetos",
@@ -1248,6 +1433,26 @@ window.DIA100_KIT = [
   "nota": "Vão na mão do personagem. Lanterna, tocha e lampião iluminam a cena de verdade.",
   "itens": [
    {
+    "id": "xicara",
+    "nome": "Xícara de café",
+    "img": "media/kit/item-xicara.webp"
+   },
+   {
+    "id": "microfone",
+    "nome": "Microfone",
+    "img": "media/kit/item-microfone.webp"
+   },
+   {
+    "id": "caderno",
+    "nome": "Caderno",
+    "img": "media/kit/item-caderno.webp"
+   },
+   {
+    "id": "flor",
+    "nome": "Flor",
+    "img": "media/kit/item-flor.webp"
+   },
+   {
     "id": "lanterna",
     "nome": "Lanterna",
     "img": "media/kit/item-lanterna.webp"
@@ -1378,6 +1583,21 @@ window.DIA100_KIT = [
     "img": "media/kit/item-kit.webp"
    },
    {
+    "id": "alianca",
+    "nome": "Aliança",
+    "img": "media/kit/item-alianca.webp"
+   },
+   {
+    "id": "estojo",
+    "nome": "Estojo de veludo",
+    "img": "media/kit/item-estojo.webp"
+   },
+   {
+    "id": "nigiri",
+    "nome": "Sushi no prato",
+    "img": "media/kit/item-nigiri.webp"
+   },
+   {
     "id": "caixa",
     "nome": "Caixa",
     "img": "media/kit/item-caixa.webp"
@@ -1408,7 +1628,7 @@ window.DIA100_KIT = [
     "img": "media/kit/item-bandeira.webp"
    }
   ],
-  "n": 32
+  "n": 39
  },
  {
   "id": "horarios",
@@ -1555,40 +1775,120 @@ window.DIA100_KIT = [
    {
     "id": "cartum",
     "nome": "Cartum",
-    "img": "media/estilo-cartum.jpg"
+    "img": "media/kit/estilo-cartum.webp"
    },
    {
     "id": "recorte",
     "nome": "Recorte",
-    "img": "media/estilo-recorte.jpg"
+    "img": "media/kit/estilo-recorte.webp"
    },
    {
     "id": "noir",
     "nome": "Noir",
-    "img": "media/estilo-noir.jpg"
+    "img": "media/kit/estilo-noir.webp"
    },
    {
     "id": "neon",
     "nome": "Neon",
-    "img": "media/estilo-neon.jpg"
+    "img": "media/kit/estilo-neon.webp"
    },
    {
     "id": "palito",
     "nome": "Palito",
-    "img": "media/estilo-palito.jpg"
+    "img": "media/kit/estilo-palito.webp"
    },
    {
     "id": "giz",
     "nome": "Giz",
-    "img": "media/estilo-giz.jpg"
+    "img": "media/kit/estilo-giz.webp"
    },
    {
     "id": "rabisco",
     "nome": "Rabisco",
-    "img": "media/estilo-rabisco.jpg"
+    "img": "media/kit/estilo-rabisco.webp"
+   },
+   {
+    "id": "mare",
+    "nome": "Mare",
+    "img": "media/kit/estilo-mare.webp"
+   },
+   {
+    "id": "ribalta",
+    "nome": "Ribalta",
+    "img": "media/kit/estilo-ribalta.webp"
+   },
+   {
+    "id": "bento",
+    "nome": "Bento",
+    "img": "media/kit/estilo-bento.webp"
+   },
+   {
+    "id": "frutado",
+    "nome": "Frutado",
+    "img": "media/kit/estilo-frutado.webp"
+   },
+   {
+    "id": "pixel",
+    "nome": "Pixel",
+    "img": "media/kit/estilo-pixel.webp"
+   },
+   {
+    "id": "fita",
+    "nome": "Fita",
+    "img": "media/kit/estilo-fita.webp"
+   },
+   {
+    "id": "pop",
+    "nome": "Pop",
+    "img": "media/kit/estilo-pop.webp"
+   },
+   {
+    "id": "manga",
+    "nome": "Manga",
+    "img": "media/kit/estilo-manga.webp"
+   },
+   {
+    "id": "pastel",
+    "nome": "Pastel",
+    "img": "media/kit/estilo-pastel.webp"
+   },
+   {
+    "id": "gravura",
+    "nome": "Gravura",
+    "img": "media/kit/estilo-gravura.webp"
+   },
+   {
+    "id": "projeto",
+    "nome": "Projeto",
+    "img": "media/kit/estilo-projeto.webp"
+   },
+   {
+    "id": "arcade",
+    "nome": "Arcade",
+    "img": "media/kit/estilo-arcade.webp"
+   },
+   {
+    "id": "cinema-mudo",
+    "nome": "Cinema mudo",
+    "img": "media/kit/estilo-cinema-mudo.webp"
+   },
+   {
+    "id": "adesivo",
+    "nome": "Adesivo",
+    "img": "media/kit/estilo-adesivo.webp"
+   },
+   {
+    "id": "duotone",
+    "nome": "Duotone",
+    "img": "media/kit/estilo-duotone.webp"
+   },
+   {
+    "id": "pincel",
+    "nome": "Pincel",
+    "img": "media/kit/estilo-pincel.webp"
    }
   ],
-  "n": 7
+  "n": 23
  },
  {
   "id": "som",
@@ -2056,7 +2356,7 @@ window.DIA100_KIT = [
    },
    {
     "id": "vozes",
-    "nome": "Vozes locais",
+    "nome": "Vozes do complemento local",
     "itens": [
      {
       "id": "narrador",
@@ -2161,62 +2461,57 @@ window.DIA100_KIT = [
  },
  {
   "id": "historias",
-  "nome": "Histórias prontas",
+  "nome": "Roteiros prontos",
   "forma": "cena",
   "rotulos": true,
-  "nota": "Roteiros completos, com a capa que o motor gerou. Mais 3 modelos para começar e 150 ideias em 15 temas.",
+  "nota": "31 roteiros que abrem sem IA e 222 ideias em 28 temas. Abaixo, 9 deles com a capa.",
   "itens": [
    {
-    "id": "100-dias-zumbi",
-    "nome": "Sobrevivi 100 dias no apocalipse zumbi",
-    "img": "media/capa-100-dias-zumbi-16x9.jpg"
+    "id": "aplauso",
+    "nome": "O último aplauso",
+    "img": "media/capa-aplauso-16x9.jpg"
    },
    {
-    "id": "9-minutos-bunker",
-    "nome": "Você tem 9 minutos para chegar ao bunker",
-    "img": "media/capa-9-minutos-bunker-16x9.jpg"
+    "id": "assembleia",
+    "nome": "O prefeito do buraco",
+    "img": "media/capa-assembleia-16x9.jpg"
    },
    {
-    "id": "diario-da-selva",
-    "nome": "Dia 30: perdido na selva",
-    "img": "media/capa-diario-da-selva-16x9.jpg"
+    "id": "atalho",
+    "nome": "A corrida de um passo",
+    "img": "media/capa-atalho-16x9.jpg"
    },
    {
-    "id": "diluvio",
-    "nome": "Dia 12: a água não parou de subir",
-    "img": "media/capa-diluvio-16x9.jpg"
+    "id": "espelho",
+    "nome": "Meu reflexo pediu demissão",
+    "img": "media/capa-espelho-16x9.jpg"
    },
    {
-    "id": "ia-assumiu",
-    "nome": "Se a IA assumir o controle, não entre no carro",
-    "img": "media/capa-ia-assumiu-16x9.jpg"
+    "id": "frequencia",
+    "nome": "A voz de amanhã",
+    "img": "media/capa-frequencia-16x9.jpg"
    },
    {
-    "id": "ilha-deserta",
-    "nome": "Dia 1: acordei numa ilha deserta",
-    "img": "media/capa-ilha-deserta-16x9.jpg"
+    "id": "ilusionismo",
+    "nome": "O truque das duas mangas",
+    "img": "media/capa-ilusionismo-16x9.jpg"
    },
    {
-    "id": "menos-quarenta",
-    "nome": "Menos quarenta graus: a última madeira",
-    "img": "media/capa-menos-quarenta-16x9.jpg"
+    "id": "rodizio",
+    "nome": "O sushi de quatro mil reais",
+    "img": "media/capa-rodizio-16x9.jpg"
    },
    {
-    "id": "mercado",
-    "nome": "Dia 39: o mercado não estava vazio",
-    "img": "media/capa-mercado-16x9.jpg"
+    "id": "sinal",
+    "nome": "Três piscadas no mar",
+    "img": "media/capa-sinal-16x9.jpg"
    },
    {
-    "id": "regras-do-metro",
-    "nome": "Se o metrô parar no escuro, siga estas 3 regras",
-    "img": "media/capa-regras-do-metro-16x9.jpg"
-   },
-   {
-    "id": "sol-214",
-    "nome": "Sol 214: sozinha em Marte",
-    "img": "media/capa-sol-214-16x9.jpg"
+    "id": "vestigio",
+    "nome": "A mão que ficou na pedra",
+    "img": "media/capa-vestigio-16x9.jpg"
    }
   ],
-  "n": 10
+  "n": 9
  }
 ];

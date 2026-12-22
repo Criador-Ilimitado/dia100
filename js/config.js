@@ -1,12 +1,16 @@
 /*
- * Dia 100 · configuração da página de vendas.
+ * Animaker Pro · configuração da página de vendas.
  * Tudo o que pode mudar (preço, números da biblioteca, estilos, filmes) fica aqui.
  * Campos null não aparecem na página.
  */
-window.DIA100 = {
+window.ANIMAKER = {
+  // Endereço público da página. Continua em /dia100/ porque é o nome atual do repositório:
+  // só muda quando o dono renomear. Depois de mudar aqui, rode "node tools/lp-og.mjs",
+  // que grava o endereço nas metas e no canonical do index.html.
+  endereco: "https://criador-ilimitado.github.io/dia100/",
+
   marca: {
-    nome: "Dia 100",
-    slogan: "Seu agente de IA vira um estúdio de animações",
+    nome: "Animaker Pro",
     ano: 2026
   },
 
@@ -20,7 +24,7 @@ window.DIA100 = {
     suporte: null           // ex.: "suporte@seudominio.com" ou URL. null = não mostra
   },
 
-  // Números da biblioteca (bloco "o que vem na mochila"). Reescritos por tools/lp-midia.mjs a partir do catálogo.
+  // Números reais do catálogo (node bin/animaker.mjs catalogo). Reescritos por tools/lp-midia.mjs.
   numeros: [
     {valor: 23, rotulo: "estilos visuais"},
     {valor: 2, rotulo: "formatos nativos", detalhe: "9:16 e 16:9"},
@@ -36,15 +40,15 @@ window.DIA100 = {
     {valor: 12, rotulo: "climas de trilha"},
     {valor: 59, rotulo: "efeitos sonoros"},
     {valor: 17, rotulo: "sons de ambiente"},
-    {valor: 16, rotulo: "vozes locais", detalhe: "+ a sua, clonada"},
-    {valor: 19, rotulo: "histórias prontas", detalhe: "+ modelos"},
+    {valor: 31, rotulo: "estruturas de história"},
+    {valor: 30, rotulo: "roteiros prontos", detalhe: "abrem sem IA"},
     {valor: 222, rotulo: "ideias de história"},
-    {valor: 3, rotulo: "idiomas com predefinições", detalhe: "PT · EN · ES"}
+    {valor: 16, rotulo: "vozes do complemento local", detalhe: "+ a sua, clonada"}
   ],
 
   // Abas do seletor de estilos (vídeo em media/estilo-<id>.mp4 e .jpg)
   estilos: [
-    { id: "cartum",  nome: "Cartum",  descricao: "Traço grosso e cores fortes. O visual da tendência." },
+    { id: "cartum",  nome: "Cartum",  descricao: "Traço grosso e cores fortes. Funciona para quase toda história." },
     { id: "recorte", nome: "Recorte", descricao: "Formas de papel recortado e luz suave. Para histórias emotivas." },
     { id: "noir",    nome: "Noir",    descricao: "Preto e branco granulado com vermelho de alerta. Terror e suspense." },
     { id: "neon",    nome: "Neon",    descricao: "Contornos que brilham no escuro. Ficção científica e noite." },
@@ -76,9 +80,5 @@ window.DIA100 = {
     {slug: "mercado", titulo: "Dia 39: o mercado não estava vazio", estilo: "cartum", duracao: 18, formatos: ["9x16","16x9"]},
     {slug: "regras-do-metro", titulo: "Se o metrô parar no escuro, siga estas 3 regras", estilo: "giz", duracao: 39, formatos: ["9x16","16x9"]},
     {slug: "sol-214", titulo: "Sol 214: sozinha em Marte", estilo: "cartum", duracao: 45, formatos: ["9x16","16x9"]}
-  ],
-
-  agentes: ["Claude Code", "Codex", "Cursor", "Gemini CLI", "GitHub Copilot", "Windsurf", "qualquer agente que lê AGENTS.md"],
-  // onde o formato vertical é publicado (o 16:9 é o do YouTube)
-  plataformasVerticais: ["Shorts", "TikTok", "Reels", "Kwai"]
+  ]
 };
