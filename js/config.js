@@ -41,7 +41,7 @@ window.ANIMAKER = {
     {valor: 59, rotulo: "efeitos sonoros"},
     {valor: 17, rotulo: "sons de ambiente"},
     {valor: 31, rotulo: "estruturas de história"},
-    {valor: 30, rotulo: "roteiros prontos", detalhe: "abrem sem IA"},
+    {valor: 31, rotulo: "roteiros prontos", detalhe: "abrem sem IA"},
     {valor: 222, rotulo: "ideias de história"},
     {valor: 16, rotulo: "vozes do complemento local", detalhe: "+ a sua, clonada"}
   ],

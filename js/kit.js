@@ -2465,6 +2465,7 @@ window.ANIMAKER_KIT = [
   "forma": "cena",
   "rotulos": true,
   "nota": "31 roteiros que abrem sem IA e 222 ideias em 28 temas. Abaixo, 9 deles com a capa.",
+  "n": 31,
   "itens": [
    {
     "id": "aplauso",
@@ -2511,7 +2512,6 @@ window.ANIMAKER_KIT = [
     "nome": "A mão que ficou na pedra",
     "img": "media/capa-vestigio-16x9.jpg"
    }
-  ],
-  "n": 9
+  ]
  }
 ];

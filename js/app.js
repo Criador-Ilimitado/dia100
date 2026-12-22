@@ -149,6 +149,9 @@
     });
   }
 
+  /* ---------------- Som: um por vez na página ---------------- */
+  function avisarSom(quem) { doc.dispatchEvent(new CustomEvent("animaker:som", { detail: quem })); }
+
   /* ---------------- Hero: som ---------------- */
   function hero() {
     var grande = $("#video-hero");
@@ -172,11 +175,11 @@
       uso.setAttribute("href", ligado ? "#i-som" : "#i-mudo");
     }
     estado(false);
-    doc.addEventListener("animaker:silencio", function () { if (!grande.muted) { grande.muted = true; estado(false); } });
+    doc.addEventListener("animaker:som", function (ev) { if (ev.detail !== "topo" && !grande.muted) { grande.muted = true; estado(false); } });
     botao.addEventListener("click", function () {
       var ligar = grande.muted;
       if (ligar) {
-        $$("video").forEach(function (v) { if (v !== grande) v.muted = true; });
+        avisarSom("topo");
         grande.dataset.forcar = "1";
         carregar(grande);
         grande.muted = false;
@@ -421,6 +424,7 @@
       var v = card.querySelector("video");
       if (v) v.pause();
       card.closest(".filme").classList.remove("is-tocando");
+      card.setAttribute("aria-label", card.getAttribute("aria-label").replace("Parar:", "Assistir:"));
       if (tocando === card) tocando = null;
     }
     function play(card) {
@@ -429,21 +433,25 @@
       if (!v) {
         v = doc.createElement("video");
         v.className = "tela__v";
-        v.muted = true; v.loop = true; v.playsInline = true;
-        v.setAttribute("playsinline", ""); v.setAttribute("muted", "");
+        v.playsInline = true;
+        v.setAttribute("playsinline", "");
         v.setAttribute("aria-hidden", "true");
         v.preload = "none";
         var img = card.querySelector("img");
         if (img) v.poster = img.getAttribute("src");
         v.addEventListener("error", function () { v.remove(); card.closest(".filme").classList.remove("is-tocando"); }, { once: true });
+        v.addEventListener("ended", function () { v.currentTime = 0; parar(card); });
         v.src = card.getAttribute("data-video");
         card.insertBefore(v, card.querySelector(".filme__play"));
       }
+      avisarSom("galeria");
       var p = v.play();
       if (p && p.catch) p.catch(function () {});
       card.closest(".filme").classList.add("is-tocando");
+      card.setAttribute("aria-label", card.getAttribute("aria-label").replace("Assistir:", "Parar:"));
       tocando = card;
     }
+    doc.addEventListener("animaker:som", function (ev) { if (ev.detail !== "galeria" && tocando) parar(tocando); });
     $$(".filme__tela", box).forEach(function (card) {
       if (!card.getAttribute("data-video")) return;
       card.addEventListener("click", function () { card.closest(".filme").classList.contains("is-tocando") ? parar(card) : play(card); });
@@ -570,6 +578,7 @@
     painel.addEventListener("pointercancel", function () { sx = null; });
 
     // amostras de som: uma por vez
+    doc.addEventListener("animaker:som", function (ev) { if (ev.detail !== "kit") pararSom(); });
     corpo.addEventListener("click", function (ev) {
       var b = ev.target.closest ? ev.target.closest(".toca") : null;
       if (!b) return;
@@ -580,7 +589,7 @@
         audio.addEventListener("ended", pararSom);
         audio.addEventListener("error", pararSom);
       }
-      doc.dispatchEvent(new Event("animaker:silencio"));
+      avisarSom("kit");
       audio.src = b.getAttribute("data-som");
       tocando = b;
       b.classList.add("is-tocando");

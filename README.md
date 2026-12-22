@@ -46,7 +46,7 @@ Os comandos abaixo rodam na pasta do app, não aqui.
 | `node tools/lp-midia.mjs --estilos --so nenhum` | os sete clipes do seletor de estilos |
 | `node tools/lp-kit.mjs` | as pranchas de "O que vem dentro" e `js/kit.js` |
 | `node tools/lp-vitrine.mjs` | a vitrine e o editor de amostra |
-| `node tools/lp-app.mjs` | as quatro telas do app na demonstração |
+| `node tools/lp-app.mjs --ia claude` | as quatro telas do app na demonstração, com uma história escrita pela IA |
 | `node tools/lp-og.mjs` | a imagem de compartilhamento e o endereço nas metas |
 | `node --test tools/lp-pagina.test.mjs tools/lp-app.test.mjs` | conferência da página no navegador |
 

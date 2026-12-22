@@ -56,7 +56,7 @@ textarea{resize:vertical;min-height:72px;font-size:14px;display:block}
 </head>
 <body>
 <header><strong><a aria-label="Voltar à vitrine" style="color:white;text-decoration:none" href="../#vitrine">ANIMAKER <span>PRO</span></a></strong><small>Demonstração · <a style="color:white" href="../#vitrine">Voltar à vitrine</a></small>
-<button id="inspect">Ver JSON</button><button class="primary" id="save"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Baixar JSON</button><span id="status" role="status"></span></header>
+<button id="inspect" hidden>Ver JSON</button><a class="primary" style="margin-left:auto;text-decoration:none;font-weight:600;border-radius:7px" href="../#comprar">Conhecer o app</a><button id="save" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Baixar JSON</button><span id="status" role="status"></span></header>
 <main>
 <aside><div class="row"><h2>Estruturas</h2><small id="count"></small></div>
 <input type="search" id="search" aria-label="Buscar modelo" placeholder="Buscar modelo">
@@ -66,7 +66,7 @@ textarea{resize:vertical;min-height:72px;font-size:14px;display:block}
 <h1 id="title"></h1><p id="desc"></p>
 <div class="row"><h2>Prévia do modelo</h2><div class="seg" id="ratio"><button data-f="16x9" aria-pressed="true">16:9</button><button data-f="9x16" aria-pressed="false">9:16</button></div></div>
 <div class="stage" id="stage"><img id="frame" alt=""></div>
-<small>Quadro original do modelo. As falas editadas aparecem na renderização.</small>
+<small>Quadro original do modelo. No app, você edita as falas assim e grava o filme.</small>
 <div class="row sub"><h2>Estilo visual</h2><span id="chosen"></span></div>
 <div id="styles"></div>
 </article>
@@ -174,7 +174,7 @@ function load(id){
    if(m.narra)field(prefix+'Narração',m,'narra',true);
    if(typeof m.letreiro==='string')field(prefix+'Letreiro',m,'letreiro');
  }
- const tip=el('p','Use *asteriscos* para destacar palavras. Os rascunhos só ficam nesta aba até você recarregar ou fechar. Baixe o JSON para guardar.');tip.id='tips';$('fields').append(tip);
+ const tip=el('p','Use *asteriscos* para destacar palavras. Os rascunhos só ficam nesta aba até você recarregar ou fechar. No app, o roteiro fica salvo no seu projeto.');tip.id='tips';$('fields').append(tip);
  $('query').value='';limit=8;showIdeas();preview();check();
  $('fields').parentElement.scrollTop=0;
 }
